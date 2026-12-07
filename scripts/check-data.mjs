@@ -26,7 +26,7 @@ console.log(`version: ${pkg.version}`)
 
 if (data.version !== pkg.version) fail(`locations.json version ${data.version} != package ${pkg.version}`)
 if (!model.includes(`export const APP_VERSION = '${pkg.version}'`)) fail('APP_VERSION drift')
-if (!panel.includes('Mark 2')) fail('Mark 2 label missing')
+if (!panel.includes('Mark 3')) fail('Mark 3 label missing')
 if (!panel.includes('Marketing and parody prototypes. Fan and press matches — no story spoilers.')) {
   fail('footer disclaimer missing')
 }
@@ -95,6 +95,11 @@ const app = read('../src/App.tsx')
 if (!app.includes('My photos') || !app.includes('photoMode')) fail('Photo mode toggle missing from App')
 const icons = read('../src/map/icons.ts')
 if (!icons.includes('CAMERA_SVG') || !icons.includes('photoSrc')) fail('Photo-mode marker extras missing')
+if (!icons.includes('CATEGORY_GLYPH')) fail('Blip glyphs missing')
+for (const category of CATEGORIES) {
+  if (!new RegExp(`\\b${category}:\\s*\\n?\\s*SVG_OPEN`).test(icons)) fail(`no blip glyph for category ${category}`)
+}
+if (!read('../src/components/Legend.tsx').includes('aria-pressed')) fail('Legend filter missing')
 
 const photosPins = locations.filter((loc) => Array.isArray(loc.photos) && loc.photos.length > 0)
 if (photosPins.length !== 17) fail(`expected 17 pins with photos, found ${photosPins.length}`)

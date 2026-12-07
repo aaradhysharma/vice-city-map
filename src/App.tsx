@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { MapCanvas } from './components/MapCanvas'
 import { Panel } from './components/Panel'
 import { DaySlider } from './components/DaySlider'
+import { Legend } from './components/Legend'
 import {
   hasPhotos,
   locationForVenue,
@@ -18,6 +19,7 @@ import { CAMERA_SVG } from './map/icons'
 export function App() {
   const [filter, setFilter] = useState<FilterId>('all')
   const [photoMode, setPhotoMode] = useState(false)
+  const [legendOpen, setLegendOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hoverId, setHoverId] = useState<string | null>(null)
   const [expanded, setExpanded] = useState(false)
@@ -49,6 +51,7 @@ export function App() {
 
   const chooseFilter = useCallback((nextFilter: FilterId) => {
     setFilter(nextFilter)
+    if (window.innerWidth <= 860) setLegendOpen(false)
     setSelectedId((current) => {
       if (!current) return null
       const location = locations.find((item) => item.id === current)
@@ -74,6 +77,7 @@ export function App() {
   const showAll = useCallback(() => {
     setFilter('all')
     setPhotoMode(false)
+    setLegendOpen(false)
     setSelectedId(null)
     setHoverId(null)
     setExpanded(false)
@@ -84,7 +88,10 @@ export function App() {
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setSelectedId(null)
+      if (event.key === 'Escape') {
+        setSelectedId(null)
+        setLegendOpen(false)
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -131,6 +138,13 @@ export function App() {
           <span className="photo-mode-ico" dangerouslySetInnerHTML={{ __html: CAMERA_SVG }} />
           My photos
         </button>
+        <Legend
+          filter={filter}
+          photoMode={photoMode}
+          open={legendOpen}
+          onFilter={chooseFilter}
+          onToggle={() => setLegendOpen((open) => !open)}
+        />
         <DaySlider day={day} onDay={setDay} shown={visible.length} universe={universe} />
       </div>
       <Panel

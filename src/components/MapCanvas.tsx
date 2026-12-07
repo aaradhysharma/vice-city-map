@@ -1,9 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import { latLngBounds, point, type Map as LeafletMap } from 'leaflet'
 import { MapContainer, Marker, TileLayer, Tooltip, ZoomControl, useMap } from 'react-leaflet'
-import type { Location } from '../data/model'
-import { CATEGORY_LABEL } from '../map/icons'
-import { markerIcon } from '../map/icons'
+import { hasPhotos, type Location } from '../data/model'
+import { CATEGORY_LABEL, markerIcon } from '../map/icons'
 
 interface MapCanvasProps {
   visible: Location[]
@@ -124,8 +123,14 @@ function PlaceMarker({
   onSelect: (id: string) => void
 }) {
   const icon = useMemo(
-    () => markerIcon(location.category, { selected, next: isNext, hot, photoSrc }),
-    [location.category, selected, isNext, hot, photoSrc],
+    () => markerIcon(location.category, {
+        selected,
+        next: isNext,
+        hot,
+        hasPhotos: hasPhotos(location),
+        photoSrc,
+      }),
+    [location, selected, isNext, hot, photoSrc],
   )
   const handlers = useMemo(
     () => ({
@@ -141,7 +146,7 @@ function PlaceMarker({
     <Marker
       position={[location.lat, location.lng]}
       icon={icon}
-      zIndexOffset={selected ? 1200 : hot ? 800 : isNext ? 500 : 0}
+      zIndexOffset={selected ? 1200 : hot ? 800 : isNext ? 500 : hasPhotos(location) ? 100 : 0}
       riseOnHover
       bubblingMouseEvents={false}
       keyboard
@@ -149,7 +154,7 @@ function PlaceMarker({
       eventHandlers={handlers}
     >
       {coarse ? null : (
-        <Tooltip className="vc-tip" direction="top" offset={[0, -44]} opacity={1}>
+        <Tooltip className="vc-tip" direction="top" offset={[0, -14]} opacity={1}>
           {location.realName !== location.name
             ? `${location.name} · ${location.realName}`
             : location.name}

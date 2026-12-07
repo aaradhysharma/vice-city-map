@@ -2,26 +2,17 @@ import { useEffect, type CSSProperties } from 'react'
 import type { BlimpStop, FilterId, Location } from '../data/model'
 import {
   APP_VERSION,
-  FILTERS,
   blimpSchedule,
-  countFor,
   disclaimer,
   formatDay,
   formatUpdated,
   isScheduledHere,
   locationForVenue,
   splitEvents,
+  statusFor,
   updated,
 } from '../data/model'
-import {
-  CATEGORY_COLOR,
-  CATEGORY_EMOJI,
-  CATEGORY_ICON,
-  FILTER_EMOJI,
-  CATEGORY_LABEL,
-  CATEGORY_ORDER,
-  filterAccent,
-} from '../map/icons'
+import { CATEGORY_COLOR, CATEGORY_GLYPH, CATEGORY_LABEL } from '../map/icons'
 import { PhotoGallery } from './PhotoGallery'
 
 interface PanelProps {
@@ -67,40 +58,28 @@ export function Panel({
         </button>
         <header className="mast">
           <p className="eyebrow">
-            <span className="mark">Mark 2</span>
+            <span className="mark">Mark 3</span>
             Miami & South Florida
           </p>
-          <h1>
-            <span className="title-main">Vice City</span>
-            <span className="title-sub">IRL — Miami map</span>
-          </h1>
           <p className="dek">
             {visible.length} {visible.length === 1 ? 'stop' : 'stops'}
             <span aria-hidden="true"> · </span>
             Updated {formatUpdated(updated)}
           </p>
         </header>
-        <div className="filters" role="group" aria-label="Filter locations">
-          {FILTERS.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              className="chip"
-              aria-pressed={filter === item.id}
-              style={{ '--chip': filterAccent(item.id) } as CSSProperties}
-              onClick={() => onFilter(item.id)}
-            >
-              <span className="chip-ico" aria-hidden="true">{FILTER_EMOJI[item.id]}</span>
-              {item.label}
-              <span className="chip-n">{countFor(item.id, photoMode)}</span>
-            </button>
-          ))}
-        </div>
-        {photoMode ? (
-          <p className="filter-note">My photos is on — only stops with Aadi’s photos are listed. Category chips still apply.</p>
-        ) : null}
-        {filter === 'beach' ? (
-          <p className="filter-note">Beach includes the hotel parodies, including Hotel Y.</p>
+        {filter !== 'all' || photoMode ? (
+          <p className="filter-note">
+            {photoMode ? 'My photos is on.' : null}
+            {filter !== 'all' ? (
+              <>
+                {photoMode ? ' ' : null}
+                Showing {CATEGORY_LABEL[filter]} only.{' '}
+                <button type="button" className="text-btn" onClick={() => onFilter('all')}>
+                  Clear filter
+                </button>
+              </>
+            ) : null}
+          </p>
         ) : null}
         {next ? (
           <p className="peek-next">
@@ -127,15 +106,6 @@ export function Panel({
           onSelect={onSelect}
           onHover={onHover}
         />
-        <ul className="key" aria-label="Map legend">
-          {CATEGORY_ORDER.map((category) => (
-            <li key={category}>
-              <i style={{ background: CATEGORY_COLOR[category] }} />
-              <span className="key-ico" aria-hidden="true">{CATEGORY_EMOJI[category]}</span>
-              {CATEGORY_LABEL[category]}
-            </li>
-          ))}
-        </ul>
       </div>
 
       <footer className="colophon">
@@ -144,7 +114,7 @@ export function Panel({
         </p>
         <p className="fine">{disclaimer}</p>
         <p className="fine">
-          v{APP_VERSION} · Dates use Miami time · Tiles © Esri
+          v{APP_VERSION} · Dates use Miami time · Map © OpenStreetMap contributors © CARTO
         </p>
       </footer>
     </aside>
@@ -163,7 +133,9 @@ function Detail({
   onClose: () => void
 }) {
   const { upcoming, earlier } = splitEvents(location.events, today)
-  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${location.lat},${location.lng}`
+  const status = statusFor(location, today)
+  const photoCount = location.photos?.length ?? 0
+  const waypointHref = `https://www.google.com/maps/dir/?api=1&destination=${location.lat},${location.lng}`
 
   useEffect(() => {
     const node = document.getElementById('location-detail')
@@ -177,52 +149,70 @@ function Detail({
       className="detail"
       style={{ '--cat': CATEGORY_COLOR[location.category] } as CSSProperties}
     >
-      <div className="detail-top">
-        <p className="kicker">
-          <span
-            className="detail-icon"
-            dangerouslySetInnerHTML={{ __html: CATEGORY_ICON[location.category] }}
-          />
-          {CATEGORY_LABEL[location.category]}
-        </p>
-        <button type="button" className="text-btn" onClick={onClose}>
-          Close
+      <header className="detail-head">
+        <span
+          className="blip-chip is-big"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: CATEGORY_GLYPH[location.category] }}
+        />
+        <div className="detail-titles">
+          <p className="kicker">{CATEGORY_LABEL[location.category]}</p>
+          <h2 id="detail-title" tabIndex={-1}>
+            {location.name}
+          </h2>
+          {location.realName !== location.name ? (
+            <p className="real-name">
+              <span>Real spot</span>
+              {location.realName}
+            </p>
+          ) : null}
+        </div>
+        <button type="button" className="detail-close" aria-label="Close card" onClick={onClose}>
+          ✕
         </button>
-      </div>
-      <h2 id="detail-title" tabIndex={-1}>
-        {location.name}
-      </h2>
-      {location.realName !== location.name ? (
-        <p className="real-name">{location.realName}</p>
-      ) : null}
-      {location.parodyOf ? <p className="parody">{location.parodyOf}</p> : null}
-      <p className="address">{location.address}</p>
-      {location.photos && location.photos.length > 0 ? (
-        <PhotoGallery photos={location.photos} name={location.name} />
-      ) : null}
-      <h3>What’s here</h3>
-      <ul className="facts">
-        {location.whats_here.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-      <h3>Upcoming</h3>
-      {upcoming.length === 0 ? (
-        <p className="empty">
-          {earlier.length === 0 ? 'No dated events listed.' : 'No upcoming dates.'}
+      </header>
+      <div className="detail-body">
+        <p className="chips">
+          <span className={`status-chip is-${status.tone}`}>{status.label}</span>
+          {photoCount > 0 ? (
+            <span className="status-chip is-photos">
+              {photoCount} {photoCount === 1 ? 'photo' : 'photos'}
+            </span>
+          ) : null}
         </p>
-      ) : (
-        <EventList events={upcoming} next={next} location={location} />
-      )}
-      {earlier.length > 0 ? (
-        <>
-          <h3>Earlier</h3>
-          <EventList events={earlier} next={null} location={location} />
-        </>
-      ) : null}
-      <a className="directions" href={mapsHref} target="_blank" rel="noreferrer">
-        Open this pin in Google Maps
-      </a>
+        {location.parodyOf ? <p className="parody">{location.parodyOf}</p> : null}
+        <p className="address">{location.address}</p>
+        {location.photos && location.photos.length > 0 ? (
+          <PhotoGallery photos={location.photos} name={location.name} />
+        ) : null}
+        <h3>What’s here</h3>
+        <ul className="facts">
+          {location.whats_here.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+        <h3>Upcoming</h3>
+        {upcoming.length === 0 ? (
+          <p className="empty">
+            {earlier.length === 0 ? 'No dated events listed.' : 'No upcoming dates.'}
+          </p>
+        ) : (
+          <EventList events={upcoming} next={next} location={location} />
+        )}
+        {earlier.length > 0 ? (
+          <>
+            <h3>Earlier</h3>
+            <EventList events={earlier} next={null} location={location} />
+          </>
+        ) : null}
+        <a className="waypoint-btn" href={waypointHref} target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2 4 20l8-4 8 4z" />
+          </svg>
+          Set waypoint
+          <span>opens Google Maps directions</span>
+        </a>
+      </div>
     </article>
   )
 }

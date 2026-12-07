@@ -1,31 +1,32 @@
 import { divIcon } from 'leaflet'
-import type { Category, FilterId } from '../data/model'
+import type { Category } from '../data/model'
 
 export const CATEGORY_LABEL: Record<Category, string> = {
   blimp: 'Blimp',
   arena: 'Arena',
   stadium: 'Stadium',
-  ads: 'Ads',
-  art: 'Art',
+  ads: 'Billboards & ads',
+  art: 'Art & murals',
   beach: 'Beach',
   hotel: 'Hotel',
   event: 'Event',
   cars: 'Cars',
   club: 'Club',
-  restaurant: 'Restaurant',
+  restaurant: 'Food & drink',
   landmark: 'Landmark',
   shop: 'Shop',
 }
 
+/** One colour per category, kept bright against the pastel basemap. */
 export const CATEGORY_COLOR: Record<Category, string> = {
-  blimp: '#f5b400',
+  blimp: '#f5a800',
   arena: '#ff2f86',
   stadium: '#ff5a1f',
   ads: '#00a99a',
   art: '#7a3ff2',
   beach: '#0090e8',
   hotel: '#ff4f9a',
-  event: '#5aa000',
+  event: '#4fa000',
   cars: '#2454ff',
   club: '#d10a5c',
   restaurant: '#ff7a18',
@@ -49,65 +50,46 @@ export const CATEGORY_ORDER: Category[] = [
   'cars',
 ]
 
-export function filterAccent(id: FilterId): string {
-  switch (id) {
-    case 'all':
-      return '#f4efe8'
-    case 'blimp':
-      return CATEGORY_COLOR.blimp
-    case 'ads':
-      return CATEGORY_COLOR.ads
-    case 'arenas':
-      return CATEGORY_COLOR.arena
-    case 'beach':
-      return CATEGORY_COLOR.beach
-    case 'events':
-      return CATEGORY_COLOR.event
-    case 'art':
-      return CATEGORY_COLOR.art
-    case 'cars':
-      return CATEGORY_COLOR.cars
-    case 'clubs':
-      return CATEGORY_COLOR.club
-    case 'landmarks':
-      return CATEGORY_COLOR.landmark
-    case 'shops':
-      return CATEGORY_COLOR.shop
-  }
+const SVG_OPEN =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+
+/** Plain white-on-colour glyphs, one per category, readable at 14px. */
+export const CATEGORY_GLYPH: Record<Category, string> = {
+  arena:
+    SVG_OPEN +
+    '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5v17M6 6c3 3 3 9 0 12M18 6c-3 3-3 9 0 12"/></svg>',
+  stadium:
+    SVG_OPEN + '<ellipse cx="12" cy="12" rx="9.5" ry="6.5"/><ellipse cx="12" cy="12" rx="4.5" ry="2.6"/></svg>',
+  art:
+    SVG_OPEN +
+    '<path d="M12 3.5c-5 0-8.5 3.4-8.5 8 0 4.5 3.6 8 8 8 1.5 0 2-1 1.4-2-.7-1.2 0-2.5 1.5-2.5H18c1.6 0 2.5-1 2.5-2.6C20.5 6.7 16.8 3.5 12 3.5z"/><circle cx="8" cy="11" r="1" fill="currentColor"/><circle cx="11.5" cy="7.5" r="1" fill="currentColor"/><circle cx="16" cy="9" r="1" fill="currentColor"/></svg>',
+  ads:
+    SVG_OPEN + '<rect x="3" y="4" width="18" height="10" rx="1.5"/><path d="M8 14v6M16 14v6M7 9h10"/></svg>',
+  beach: SVG_OPEN + '<path d="M3.5 12a8.5 8.5 0 0 1 17 0z"/><path d="M12 12v7.5a1.8 1.8 0 0 1-3.6 0"/></svg>',
+  hotel:
+    SVG_OPEN +
+    '<path d="M3 18V6M3 14h18v4M21 14v-2.5A2.5 2.5 0 0 0 18.5 9H11v5"/><circle cx="7" cy="11" r="1.6"/></svg>',
+  event:
+    SVG_OPEN +
+    '<path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h14a1.5 1.5 0 0 1 1.5 1.5V10a2 2 0 0 0 0 4v1.5A1.5 1.5 0 0 1 19 17H5a1.5 1.5 0 0 1-1.5-1.5V14a2 2 0 0 0 0-4z"/><path d="M14 8v8" stroke-dasharray="2 2"/></svg>',
+  blimp:
+    SVG_OPEN +
+    '<ellipse cx="11" cy="10" rx="8" ry="4.5"/><path d="M16 6l3.5-2.5M16 14l3.5 2.5"/><rect x="8" y="15" width="6" height="3" rx="1"/></svg>',
+  cars:
+    SVG_OPEN +
+    '<path d="M4 15l1.5-5A2 2 0 0 1 7.4 8.5h9.2a2 2 0 0 1 1.9 1.5L20 15v3h-2.5M4 15v3h2.5M4 15h16"/><circle cx="8" cy="17.5" r="1.6"/><circle cx="16" cy="17.5" r="1.6"/></svg>',
+  club:
+    SVG_OPEN +
+    '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg>',
+  restaurant:
+    SVG_OPEN + '<path d="M6 3v6a2 2 0 0 0 4 0V3M8 3v18M17 21V3c-2.5 1.5-3.5 4.5-3.5 8H17"/></svg>',
+  landmark: SVG_OPEN + '<path d="M6 21V4M6 5h11l-2.5 4 2.5 4H6"/></svg>',
+  shop: SVG_OPEN + '<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
 }
 
-export const CATEGORY_EMOJI: Record<Category, string> = {
-  blimp: '🎈',
-  arena: '🏀',
-  stadium: '🏟️',
-  ads: '🪧',
-  art: '🎨',
-  beach: '🏖️',
-  hotel: '🏨',
-  event: '🎟️',
-  cars: '🚗',
-  club: '🪩',
-  restaurant: '🍽️',
-  landmark: '📍',
-  shop: '🛍️',
-}
-
-export const CATEGORY_ICON: Record<Category, string> = Object.fromEntries(
-  Object.entries(CATEGORY_EMOJI).map(([k, v]) => [k, `<span class="vc-emoji" aria-hidden="true">${v}</span>`]),
-) as Record<Category, string>
-
-export const FILTER_EMOJI: Record<FilterId, string> = {
-  all: '🗺️',
-  blimp: '🎈',
-  ads: '🪧',
-  arenas: '🏟️',
-  beach: '🏖️',
-  clubs: '🪩',
-  landmarks: '📍',
-  shops: '🛍️',
-  events: '🎟️',
-  art: '🎨',
-  cars: '🚗',
+/** Kept for the "all" legend row and detail kicker: a coloured disc with the glyph. */
+export function blipHtml(category: Category): string {
+  return `<span class="blip-chip" style="--cat:${CATEGORY_COLOR[category]}">${CATEGORY_GLYPH[category]}</span>`
 }
 
 export const CAMERA_SVG =
@@ -115,10 +97,16 @@ export const CAMERA_SVG =
 
 export function markerIcon(
   category: Category,
-  flags: { selected: boolean; next: boolean; hot: boolean; photoSrc?: string | null },
+  flags: {
+    selected: boolean
+    next: boolean
+    hot: boolean
+    hasPhotos: boolean
+    photoSrc?: string | null
+  },
 ) {
   const classes = [
-    'vc-pin',
+    'vc-blip',
     flags.selected ? 'is-selected' : '',
     flags.next ? 'is-next' : '',
     flags.hot ? 'is-hot' : '',
@@ -127,22 +115,23 @@ export function markerIcon(
     .filter(Boolean)
     .join(' ')
 
-  const head = flags.photoSrc
-    ? `<img class="vc-pin-thumb" src="${flags.photoSrc}" alt="" width="38" height="38">`
-    : CATEGORY_ICON[category]
-  const badge = flags.photoSrc ? `<span class="vc-pin-cam">${CAMERA_SVG}</span>` : ''
+  const face = flags.photoSrc
+    ? `<img class="vc-blip-thumb" src="${flags.photoSrc}" alt="" width="30" height="30">`
+    : CATEGORY_GLYPH[category]
+  const badge = flags.hasPhotos ? `<span class="vc-blip-cam">${CAMERA_SVG}</span>` : ''
+  const waypoint = flags.selected ? '<span class="vc-blip-wp"></span>' : ''
 
   return divIcon({
     className: 'vc-marker-wrap',
     html:
       `<div class="${classes}" style="--cat:${CATEGORY_COLOR[category]}">` +
-      '<span class="vc-pin-pulse"></span>' +
-      `<span class="vc-pin-head">${head}</span>` +
+      '<span class="vc-blip-ring"></span>' +
+      `<span class="vc-blip-dot">${face}</span>` +
       badge +
-      '<span class="vc-pin-point"></span>' +
+      waypoint +
       '</div>',
-    iconSize: [44, 52],
-    iconAnchor: [22, 50],
-    tooltipAnchor: [0, -46],
+    iconSize: [34, 34],
+    iconAnchor: [17, 17],
+    tooltipAnchor: [0, -20],
   })
 }

@@ -1,6 +1,6 @@
 import raw from './locations.json'
 
-export const APP_VERSION = '2.6.1'
+export const APP_VERSION = '2.7.0'
 
 export type Category =
   | 'arena'
@@ -93,26 +93,10 @@ export const blimpSchedule: BlimpStop[] = [...source.blimp_schedule].sort((a, b)
   a.date.localeCompare(b.date),
 )
 
-export const FILTERS = [
-  { id: 'all', label: 'All', categories: null },
-  { id: 'blimp', label: 'Blimp', categories: ['blimp'] as const },
-  { id: 'ads', label: 'Ads', categories: ['ads'] as const },
-  { id: 'arenas', label: 'Arenas & stadiums', categories: ['arena', 'stadium'] as const },
-  { id: 'beach', label: 'Beach', categories: ['beach', 'hotel'] as const },
-  { id: 'clubs', label: 'Clubs', categories: ['club'] as const },
-  { id: 'landmarks', label: 'Landmarks', categories: ['landmark'] as const },
-  { id: 'shops', label: 'Shops/Restaurants', categories: ['shop', 'restaurant'] as const },
-  { id: 'events', label: 'Events', categories: ['event'] as const },
-  { id: 'art', label: 'Art', categories: ['art'] as const },
-  { id: 'cars', label: 'Cars', categories: ['cars'] as const },
-] as const
-
-export type FilterId = (typeof FILTERS)[number]['id']
+export type FilterId = 'all' | Category
 
 export function matchesFilter(filter: FilterId, category: Category): boolean {
-  const spec = FILTERS.find((item) => item.id === filter)
-  if (!spec || spec.categories === null) return true
-  return (spec.categories as readonly Category[]).includes(category)
+  return filter === 'all' || filter === category
 }
 
 export function hasPhotos(location: Location): boolean {
@@ -203,4 +187,19 @@ export function formatShortDay(iso: string): string {
   return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(
     new Date(Date.UTC(year, month - 1, day, 12)),
   )
+}
+
+export type StatusTone = 'live' | 'soon' | 'past' | 'spotted'
+
+/** Chip shown on the info card. Derived from the pin's dated events; pins are never removed. */
+export function statusFor(location: Location, todayIso: string): { label: string; tone: StatusTone } {
+  const { upcoming, earlier } = splitEvents(location.events, todayIso)
+  if (upcoming.length > 0) {
+    const first = upcoming[0]
+    return first.date === todayIso
+      ? { label: 'Event today', tone: 'live' }
+      : { label: `Upcoming · ${formatShortDay(first.date)}`, tone: 'soon' }
+  }
+  if (earlier.length > 0) return { label: 'Past event', tone: 'past' }
+  return { label: `Spotted ${formatShortDay(location.addedOn)}`, tone: 'spotted' }
 }
