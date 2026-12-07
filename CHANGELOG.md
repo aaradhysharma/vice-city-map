@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.6.0 — 2026-12-07
+- Photos: Aadi's own on-the-ground photos from Oct 24 – Dec 6 now sit on the pins where they were taken (32 photos, resized, with all location and camera data stripped before upload). Pins with photos: Kaseya Center (3), Juice Loose + Macca & Friends billboards (3), Shoreline / Bayfront (4), NINE1NINE (3), Panther Coffee (1), GTA VI: The Festival at Mana Wynwood (3), Vice Beach sign (2), Vice Beach Muscle Beach (1), Goodyear blimp base (1), Vice City at MIA (1).
+- New pins from those photos: Vice City Manatees LED screen (Oct 24), VI palm-logo wall mural in Brickell (Oct 31), Vice City painted storefront downtown (Oct 31), Vice City neon bar (Nov 22), Vice City beach stand & chairs at South of Fifth (Nov 26), Pink-stripe classic Cadillac on Ocean Dr (Nov 26), Welcome to Vice City facade on Collins Ave (Dec 5). 57 stops.
+- Policy: pins are never removed, even when an ad comes down or an event ends; they stay and get a status note instead. The data check now guards this.
+- Data check rewritten to stay in sync with the data (it was pinned to the old 43-stop list).
+
 ## v2.5.11 — 2026-11-25
 - New pin: Vice City Records pop-up (Sweat Annex at Sweat Records, 5505 NE 2nd Ave) — "Grand Theft Auto VI: The Album" pop-up with vinyl/CDs, merch, photo art installations; ran Nov 20–22, returns Nov 27 (10am–5pm), Nov 28 (noon–7pm), Nov 29 (noon–5pm).
 - NINE1NINE pin: takeover continues through Dec 6, Art Week events Nov 30–Dec 3.

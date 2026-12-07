@@ -1,6 +1,6 @@
 import raw from './locations.json'
 
-export const APP_VERSION = '2.5.11'
+export const APP_VERSION = '2.6.0'
 
 export type Category =
   | 'arena'
@@ -22,6 +22,14 @@ export interface MapEvent {
   title: string
 }
 
+export interface Photo {
+  src: string
+  takenOn: string
+  caption: string
+  width: number
+  height: number
+}
+
 export interface Location {
   id: string
   name: string
@@ -34,6 +42,7 @@ export interface Location {
   whats_here: string[]
   events: MapEvent[]
   addedOn: string
+  photos?: Photo[]
 }
 
 export interface BlimpStop {

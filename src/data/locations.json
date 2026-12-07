@@ -1,6 +1,6 @@
 {
-  "version": "2.5.11",
-  "updated": "2026-11-25",
+  "version": "2.6.0",
+  "updated": "2026-12-07",
   "theme": "bright-vice",
   "disclaimer": "Marketing + parody IRL prototypes only — no game story spoilers. Matches are fan/press-reported, not Rockstar-official unless noted.",
   "locations": [
@@ -29,7 +29,30 @@
           "title": "Bucks @ Heat — A Night in Vice City (jerseys, special court)"
         }
       ],
-      "addedOn": "2026-10-26"
+      "addedOn": "2026-10-26",
+      "photos": [
+        {
+          "src": "/photos/kaseya-center-1.webp",
+          "takenOn": "2026-10-24",
+          "caption": "Welcome to Vice City sign under the arena's neon — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "/photos/kaseya-center-2.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Arena facade after dark with the Vice City sign — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/kaseya-center-3.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Giant VI palm-logo sculpture on the plaza — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        }
+      ]
     },
     {
       "id": "hard-rock-stadium",
@@ -115,7 +138,30 @@
           "title": "Month-long NINE1NINE takeover ends"
         }
       ],
-      "addedOn": "2026-10-26"
+      "addedOn": "2026-10-26",
+      "photos": [
+        {
+          "src": "/photos/nine1nine-1.webp",
+          "takenOn": "2026-11-07",
+          "caption": "NINE1NINE Vice City cap — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/nine1nine-2.webp",
+          "takenOn": "2026-11-07",
+          "caption": "NINE1NINE logo on dumpster wraps outside — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "/photos/nine1nine-3.webp",
+          "takenOn": "2026-12-05",
+          "caption": "'Serving Vice City' neon in a nearby window — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        }
+      ]
     },
     {
       "id": "club-space",
@@ -185,7 +231,37 @@
         "Sources: Miami GTA Tours; @samchrme"
       ],
       "events": [],
-      "addedOn": "2026-10-26"
+      "addedOn": "2026-10-26",
+      "photos": [
+        {
+          "src": "/photos/shoreline-wheel-1.webp",
+          "takenOn": "2026-10-31",
+          "caption": "Welcome to Vice City base under the display jet ski — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "/photos/shoreline-wheel-2.webp",
+          "takenOn": "2026-10-31",
+          "caption": "Vice City jet ski on display near Bayside — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/shoreline-wheel-3.webp",
+          "takenOn": "2026-10-31",
+          "caption": "Jet ski close-up, pink and navy livery — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "/photos/shoreline-wheel-4.webp",
+          "takenOn": "2026-10-31",
+          "caption": "Car with a big Vice City decal near Bayside — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        }
+      ]
     },
     {
       "id": "hotel-boardwalk",
@@ -410,7 +486,16 @@
         "Wingfoot Three (N3A) Vice City livery home base"
       ],
       "events": [],
-      "addedOn": "2026-10-26"
+      "addedOn": "2026-10-26",
+      "photos": [
+        {
+          "src": "/photos/pompano-blimp-base-1.webp",
+          "takenOn": "2026-10-30",
+          "caption": "Vice City lettering on the airship hangar, seen through the fence — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        }
+      ]
     },
     {
       "id": "key-biscayne-cars",
@@ -482,7 +567,23 @@
           "title": "Art Week: letters covered or moved (through Dec 6)"
         }
       ],
-      "addedOn": "2026-10-26"
+      "addedOn": "2026-10-26",
+      "photos": [
+        {
+          "src": "/photos/vice-beach-sign-1.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Pink Vice BEACH letters in Lummus Park — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "/photos/vice-beach-sign-2.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Vice BEACH letters from the other side — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        }
+      ]
     },
     {
       "id": "muscle-beach",
@@ -503,7 +604,16 @@
           "title": "Pink Muscle Beach planned go-live + city pull-up event on site"
         }
       ],
-      "addedOn": "2026-10-26"
+      "addedOn": "2026-10-26",
+      "photos": [
+        {
+          "src": "/photos/muscle-beach-1.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Vice BEACH container wrap on the sand — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        }
+      ]
     },
     {
       "id": "lincoln-road-vi",
@@ -551,7 +661,16 @@
         "Steps from the Wynwood kiosks and Wynwood Walls murals"
       ],
       "events": [],
-      "addedOn": "2026-10-26"
+      "addedOn": "2026-10-26",
+      "photos": [
+        {
+          "src": "/photos/panther-coffee-wynwood-1.webp",
+          "takenOn": "2026-11-21",
+          "caption": "Pink Vice City neon in the Panther Coffee window — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        }
+      ]
     },
     {
       "id": "burger-shot-wynwood",
@@ -722,7 +841,16 @@
         "Sources: Reddit u/Sled14; Leonida Hub — https://leonidahub.org/en/news/miami-s-airport-gets-gta-vi-ads-a-welcome-to-vice-city-mural-macca-friends-and-zenith-gym"
       ],
       "events": [],
-      "addedOn": "2026-10-29"
+      "addedOn": "2026-10-29",
+      "photos": [
+        {
+          "src": "/photos/mia-central-garden-1.webp",
+          "takenOn": "2026-12-06",
+          "caption": "Vice City sign over the airport terminal roadway — Aadi's photo",
+          "width": 1600,
+          "height": 1237
+        }
+      ]
     },
     {
       "id": "portmiami-cranes",
@@ -773,7 +901,30 @@
         "Source: Output Lag — https://outputlag.com/featured-slider/gta-6-fake-brands-real-miami-billboards-launch-date/"
       ],
       "events": [],
-      "addedOn": "2026-11-01"
+      "addedOn": "2026-11-01",
+      "photos": [
+        {
+          "src": "/photos/kaseya-lot-billboards-1.webp",
+          "takenOn": "2026-10-24",
+          "caption": "Welcome to Vice City billboard — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "/photos/kaseya-lot-billboards-2.webp",
+          "takenOn": "2026-10-24",
+          "caption": "Macca & Friends billboard — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "/photos/kaseya-lot-billboards-3.webp",
+          "takenOn": "2026-10-24",
+          "caption": "Macca & Friends billboard from the lot side — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        }
+      ]
     },
     {
       "id": "zenith-gym",
@@ -844,7 +995,30 @@
           "title": "GTA VI: The Festival"
         }
       ],
-      "addedOn": "2026-11-12"
+      "addedOn": "2026-11-12",
+      "photos": [
+        {
+          "src": "/photos/gta-vi-festival-mana-1.webp",
+          "takenOn": "2026-11-21",
+          "caption": "The Flowery x Vice City mural at the festival grounds — Aadi's photo",
+          "width": 1600,
+          "height": 1506
+        },
+        {
+          "src": "/photos/gta-vi-festival-mana-2.webp",
+          "takenOn": "2026-11-22",
+          "caption": "Festival entrance canopy with the VI logo — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/gta-vi-festival-mana-3.webp",
+          "takenOn": "2026-11-21",
+          "caption": "Vice City signature cocktails menu at a festival bar — Aadi's photo",
+          "width": 1055,
+          "height": 1600
+        }
+      ]
     },
     {
       "id": "clevelander-launch-party",
@@ -918,6 +1092,212 @@
         }
       ],
       "addedOn": "2026-11-25"
+    },
+    {
+      "id": "manatees-led-screen",
+      "name": "Vice City Manatees LED screen",
+      "realName": "Biscayne Blvd LED screen (downtown)",
+      "parodyOf": null,
+      "category": "ads",
+      "lat": 25.77779,
+      "lng": -80.18782,
+      "address": "Biscayne Blvd, Downtown Miami (place from photo GPS)",
+      "whats_here": [
+        "Tall LED screen showing a teal 'Manatees — Vice City' logo with a QR code",
+        "Photographed at night on Oct 24; the exact building isn't identified",
+        "Fan photo by Aadi"
+      ],
+      "events": [],
+      "addedOn": "2026-10-24",
+      "photos": [
+        {
+          "src": "/photos/manatees-led-screen-1.webp",
+          "takenOn": "2026-10-24",
+          "caption": "Manatees Vice City LED screen at night — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "id": "brickell-vi-mural",
+      "name": "VI palm-logo wall mural",
+      "realName": "Fenced wall near SW 1st Ave (Brickell)",
+      "parodyOf": null,
+      "category": "art",
+      "lat": 25.7674,
+      "lng": -80.19519,
+      "address": "SW 1st Ave, Brickell (place from photo GPS)",
+      "whats_here": [
+        "Blue and coral VI palm logo painted on a fenced wall beside a crosswalk",
+        "Seen Oct 31 evening, a few blocks from The Underline",
+        "Fan photo by Aadi"
+      ],
+      "events": [],
+      "addedOn": "2026-10-31",
+      "photos": [
+        {
+          "src": "/photos/brickell-vi-mural-1.webp",
+          "takenOn": "2026-10-31",
+          "caption": "VI palm logo painted on a fenced wall — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "id": "downtown-vice-city-storefront",
+      "name": "Vice City painted storefront",
+      "realName": "Storefront near NW 1st Ave (downtown)",
+      "parodyOf": null,
+      "category": "ads",
+      "lat": 25.77526,
+      "lng": -80.19519,
+      "address": "Near NW 1st Ave, Downtown Miami (place from photo GPS)",
+      "whats_here": [
+        "Building painted pink with a big 'Vice City' script sign over the door",
+        "Blue panel with the VI palm logo on the side wall",
+        "Seen Oct 31 at night, about 100 m from the Jason & Lucia billboard pin",
+        "Fan photos by Aadi"
+      ],
+      "events": [],
+      "addedOn": "2026-10-31",
+      "photos": [
+        {
+          "src": "/photos/downtown-vice-city-storefront-1.webp",
+          "takenOn": "2026-10-31",
+          "caption": "Vice City script sign over the door — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        },
+        {
+          "src": "/photos/downtown-vice-city-storefront-2.webp",
+          "takenOn": "2026-10-31",
+          "caption": "Side wall with the VI palm-logo panel — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "id": "vice-city-neon-bar",
+      "name": "Vice City neon bar",
+      "realName": "Bar near Commodore Trail (Ocean View Heights)",
+      "parodyOf": null,
+      "category": "restaurant",
+      "lat": 25.72778,
+      "lng": -80.2425,
+      "address": "Near Commodore Trail, Miami (place from photo GPS)",
+      "whats_here": [
+        "Pink and blue 'Vice City' neon sign hung over the bar under a wood-slat ceiling",
+        "Seen Nov 22 evening; the venue's name isn't confirmed",
+        "Fan photo by Aadi"
+      ],
+      "events": [],
+      "addedOn": "2026-11-22",
+      "photos": [
+        {
+          "src": "/photos/vice-city-neon-bar-1.webp",
+          "takenOn": "2026-11-22",
+          "caption": "Vice City neon over the bar — Aadi's photo",
+          "width": 1538,
+          "height": 1600
+        }
+      ]
+    },
+    {
+      "id": "south-pointe-beach-setup",
+      "name": "Vice City beach stand & chairs",
+      "realName": "South of Fifth sandwalk (South Pointe)",
+      "parodyOf": null,
+      "category": "beach",
+      "lat": 25.77505,
+      "lng": -80.13054,
+      "address": "South of Fifth sandwalk, South Beach (place from photo GPS)",
+      "whats_here": [
+        "Pink and blue lifeguard stand with the VI palm logo",
+        "Coral and navy 'Vice City' deck chairs set out on the sand",
+        "Photographed Nov 26 in the afternoon",
+        "Fan photos by Aadi"
+      ],
+      "events": [],
+      "addedOn": "2026-11-26",
+      "photos": [
+        {
+          "src": "/photos/south-pointe-beach-setup-1.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Pink and blue lifeguard stand with the VI logo — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/south-pointe-beach-setup-2.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Vice City deck chairs on the sand — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "id": "ocean-drive-pink-cadillac",
+      "name": "Pink-stripe classic Cadillac",
+      "realName": "Classic convertible on Ocean Dr",
+      "parodyOf": null,
+      "category": "cars",
+      "lat": 25.77743,
+      "lng": -80.13139,
+      "address": "Ocean Dr near the Colony Hotel, Miami Beach (place from photo GPS)",
+      "whats_here": [
+        "Cream classic convertible with pink racing stripes, parked at the curb",
+        "Seen Nov 26 around sunset during the Vice City takeover; branding on the car wasn't legible",
+        "Promo cars move, so it may not be there now",
+        "Fan photos by Aadi"
+      ],
+      "events": [],
+      "addedOn": "2026-11-26",
+      "photos": [
+        {
+          "src": "/photos/ocean-drive-pink-cadillac-1.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Pink-striped classic convertible at the curb — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/ocean-drive-pink-cadillac-2.webp",
+          "takenOn": "2026-11-26",
+          "caption": "The car parked on Ocean Dr near the Colony Hotel — Aadi's photo",
+          "width": 1600,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "id": "collins-vice-city-facade",
+      "name": "Welcome to Vice City facade",
+      "realName": "Collins Ave building (near The Redbury, 1776 Collins Ave)",
+      "parodyOf": null,
+      "category": "ads",
+      "lat": 25.79359,
+      "lng": -80.12953,
+      "address": "Collins Ave, Miami Beach (place from photo GPS)",
+      "whats_here": [
+        "Whole building face lit purple at night with a large 'Welcome to Vice City' script sign",
+        "Photographed Dec 5",
+        "Fan photo by Aadi"
+      ],
+      "events": [],
+      "addedOn": "2026-12-05",
+      "photos": [
+        {
+          "src": "/photos/collins-vice-city-facade-1.webp",
+          "takenOn": "2026-12-05",
+          "caption": "Building face lit purple with a Welcome to Vice City sign — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        }
+      ]
     }
   ],
   "blimp_schedule": [
