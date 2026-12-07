@@ -109,7 +109,7 @@ export function App() {
       <p className="sr-only" aria-live="polite">
         {live}
       </p>
-      <div className="map-shell">
+      <div className={expanded ? "map-shell is-sheet-open" : "map-shell"}>
         <MapCanvas
           visible={visible}
           selectedId={selectedId}

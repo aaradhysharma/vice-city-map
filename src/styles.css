@@ -218,12 +218,15 @@ button {
 }
 
 .leaflet-control-attribution {
-  background: rgba(255, 250, 246, 0.9) !important;
+  background: rgba(255, 250, 246, 0.72) !important;
   color: var(--muted) !important;
   font-size: 10px !important;
-  line-height: 1.35 !important;
-  max-width: min(280px, 70vw);
-  border-radius: 8px 0 0 0;
+  line-height: 1.2 !important;
+  max-width: none;
+  padding: 2px 7px !important;
+  border-radius: 8px;
+  white-space: nowrap;
+  margin: 0 8px 8px 0 !important;
 }
 
 .leaflet-control-attribution a {
@@ -828,8 +831,23 @@ h1 {
     line-height: 1.3;
   }
 
-  .leaflet-bottom {
-    bottom: 168px;
+  .leaflet-bottom.leaflet-right {
+    right: auto;
+    left: 8px;
+    bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + 62px);
+  }
+
+  .leaflet-control-attribution {
+    font-size: 9px !important;
+    margin: 0 !important;
+    max-width: min(70vw, 220px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    background: rgba(255, 250, 246, 0.7) !important;
+  }
+
+  .map-shell.is-sheet-open .leaflet-bottom {
+    display: none;
   }
 
   .tile-status {
@@ -1498,10 +1516,6 @@ h1 {
 
 .leaflet-container {
   background: #9fe3e6;
-}
-
-.leaflet-control-attribution {
-  background: rgba(255, 250, 246, 0.9) !important;
 }
 
 .brand {

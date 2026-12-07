@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.7.1 — 2026-12-07
+- Mobile map credit: the Leaflet/Esri attribution no longer floats mid-screen. It is a single tiny, semi-transparent line ("Leaflet | Tiles © Esri") tucked in the bottom-left corner just above the sheet. The long Esri source list was what made it wrap into a block; the license credit is kept. When the stop list is open, the floating line hides and the same credit stays in the sheet footer.
+- Day slider: still opens on the latest pin date (Dec 5), not calendar today (Dec 7). That is intentional — the slider is a timeline of when pins were added, and no pin has been added since Dec 5.
+
 ## v2.7.0 — 2026-12-07
 - Game-map blips: pins are now round GTA-style blips (coloured disc, white glyph, thin dark outline and white halo). One colour and one clear glyph per category: basketball (arena), stadium bowl, palette (art), billboard (ads), umbrella (beach), bed (hotel), ticket (event), airship (blimp), car, music note (club), fork and knife (food and drink), flag (landmark), shopping bag (shop). Pins with photos keep a small camera badge; My photos mode shows a photo thumbnail in the blip. The selected blip gets a pulsing ring and a bobbing waypoint arrow.
 - Pause-menu legend: a dark-pink/teal legend panel (Bebas Neue, bundled) lists every category with its blip and count, and doubles as the category filter (tap again or "All blips" to clear). On mobile it collapses to a small LEGEND button under My photos. The old chip row is gone from the list sheet, which leaves more room to explore.
