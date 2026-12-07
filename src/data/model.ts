@@ -1,6 +1,6 @@
 import raw from './locations.json'
 
-export const APP_VERSION = '2.6.0'
+export const APP_VERSION = '2.6.1'
 
 export type Category =
   | 'arena'
@@ -115,8 +115,15 @@ export function matchesFilter(filter: FilterId, category: Category): boolean {
   return (spec.categories as readonly Category[]).includes(category)
 }
 
-export function countFor(filter: FilterId): number {
-  return locations.filter((location) => matchesFilter(filter, location.category)).length
+export function hasPhotos(location: Location): boolean {
+  return (location.photos?.length ?? 0) > 0
+}
+
+export function countFor(filter: FilterId, onlyPhotos = false): number {
+  return locations.filter(
+    (location) =>
+      matchesFilter(filter, location.category) && (!onlyPhotos || hasPhotos(location)),
+  ).length
 }
 
 export function miamiTodayISO(now = new Date()): string {
@@ -183,8 +190,8 @@ export function splitEvents(events: MapEvent[], todayIso: string) {
 export const timelineDays: string[] = [...new Set(locations.map((l) => l.addedOn))].sort()
 export const latestDay = timelineDays[timelineDays.length - 1]
 
-export function addedOnDay(day: string): number {
-  return locations.filter((l) => l.addedOn === day).length
+export function addedOnDay(day: string, pool: Location[] = locations): number {
+  return pool.filter((l) => l.addedOn === day).length
 }
 
 export function asOf<T extends { addedOn: string }>(items: T[], day: string): T[] {

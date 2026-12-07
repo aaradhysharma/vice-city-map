@@ -12,6 +12,7 @@ interface MapCanvasProps {
   nextVenueId: string | null
   fitTick: number
   sheetExpanded: boolean
+  photoMode: boolean
   onSelect: (id: string) => void
   onClear: () => void
 }
@@ -111,6 +112,7 @@ function PlaceMarker({
   hot,
   isNext,
   coarse,
+  photoSrc,
   onSelect,
 }: {
   location: Location
@@ -118,11 +120,12 @@ function PlaceMarker({
   hot: boolean
   isNext: boolean
   coarse: boolean
+  photoSrc?: string | null
   onSelect: (id: string) => void
 }) {
   const icon = useMemo(
-    () => markerIcon(location.category, { selected, next: isNext, hot }),
-    [location.category, selected, isNext, hot],
+    () => markerIcon(location.category, { selected, next: isNext, hot, photoSrc }),
+    [location.category, selected, isNext, hot, photoSrc],
   )
   const handlers = useMemo(
     () => ({
@@ -163,6 +166,7 @@ export function MapCanvas({
   nextVenueId,
   fitTick,
   sheetExpanded,
+  photoMode,
   onSelect,
   onClear,
 }: MapCanvasProps) {
@@ -223,6 +227,7 @@ export function MapCanvas({
             hot={location.id === hoverId}
             isNext={location.id === nextVenueId}
             coarse={coarse}
+            photoSrc={photoMode ? (location.photos?.[0]?.src ?? null) : null}
             onSelect={onSelect}
           />
         ))}

@@ -3,6 +3,7 @@ import { MapCanvas } from './components/MapCanvas'
 import { Panel } from './components/Panel'
 import { DaySlider } from './components/DaySlider'
 import {
+  hasPhotos,
   locationForVenue,
   locations,
   matchesFilter,
@@ -12,9 +13,11 @@ import {
   latestDay,
   type FilterId,
 } from './data/model'
+import { CAMERA_SVG } from './map/icons'
 
 export function App() {
   const [filter, setFilter] = useState<FilterId>('all')
+  const [photoMode, setPhotoMode] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hoverId, setHoverId] = useState<string | null>(null)
   const [expanded, setExpanded] = useState(false)
@@ -22,9 +25,13 @@ export function App() {
   const [fitTick, setFitTick] = useState(0)
   const today = useMemo(() => miamiTodayISO(), [])
   const next = useMemo(() => nextFlyover(today), [today])
+  const universe = useMemo(
+    () => (photoMode ? locations.filter(hasPhotos) : locations),
+    [photoMode],
+  )
   const visible = useMemo(
-    () => asOf(locations, day).filter((location) => matchesFilter(filter, location.category)),
-    [filter, day],
+    () => asOf(universe, day).filter((location) => matchesFilter(filter, location.category)),
+    [filter, day, universe],
   )
   const selected = visible.find((location) => location.id === selectedId) ?? null
   const nextVenueId = next ? (locationForVenue(next.venue)?.id ?? null) : null
@@ -32,6 +39,7 @@ export function App() {
   const selectLocation = useCallback((id: string) => {
     const location = locations.find((item) => item.id === id)
     if (!location) return
+    if (!hasPhotos(location)) setPhotoMode(false)
     setFilter((current) =>
       current !== 'all' && !matchesFilter(current, location.category) ? 'all' : current,
     )
@@ -49,8 +57,23 @@ export function App() {
     })
   }, [])
 
+  const togglePhotoMode = useCallback(() => {
+    setPhotoMode((on) => {
+      const nextOn = !on
+      if (nextOn) {
+        setSelectedId((current) => {
+          if (!current) return null
+          const location = locations.find((item) => item.id === current)
+          return location && hasPhotos(location) ? current : null
+        })
+      }
+      return nextOn
+    })
+  }, [])
+
   const showAll = useCallback(() => {
     setFilter('all')
+    setPhotoMode(false)
     setSelectedId(null)
     setHoverId(null)
     setExpanded(false)
@@ -69,7 +92,9 @@ export function App() {
 
   const live = selected
     ? `${selected.name}. ${selected.realName}. ${selected.address}.`
-    : `${visible.length} stops shown.`
+    : photoMode
+      ? `${visible.length} stops with photos shown.`
+      : `${visible.length} stops shown.`
 
   return (
     <div className="app">
@@ -84,6 +109,7 @@ export function App() {
           nextVenueId={nextVenueId}
           fitTick={fitTick}
           sheetExpanded={expanded}
+          photoMode={photoMode}
           onSelect={selectLocation}
           onClear={clearSelection}
         />
@@ -91,7 +117,21 @@ export function App() {
         <button type="button" className="map-fit" onClick={showAll}>
           All stops
         </button>
-        <DaySlider day={day} onDay={setDay} shown={visible.length} />
+        <button
+          type="button"
+          className={photoMode ? 'photo-mode is-on' : 'photo-mode'}
+          aria-pressed={photoMode}
+          aria-label={
+            photoMode
+              ? 'My photos is on. Showing only stops with photos. Tap to show every stop again.'
+              : 'My photos. Show only stops with photos.'
+          }
+          onClick={togglePhotoMode}
+        >
+          <span className="photo-mode-ico" dangerouslySetInnerHTML={{ __html: CAMERA_SVG }} />
+          My photos
+        </button>
+        <DaySlider day={day} onDay={setDay} shown={visible.length} universe={universe} />
       </div>
       <Panel
         filter={filter}
@@ -100,6 +140,7 @@ export function App() {
         today={today}
         next={next}
         expanded={expanded}
+        photoMode={photoMode}
         onFilter={chooseFilter}
         onSelect={selectLocation}
         onHover={setHoverId}

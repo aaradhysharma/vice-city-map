@@ -110,25 +110,35 @@ export const FILTER_EMOJI: Record<FilterId, string> = {
   cars: '🚗',
 }
 
+export const CAMERA_SVG =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h1.5l1.2-2h6.6l1.2 2H18a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z"/><circle cx="12" cy="13.5" r="3"/></svg>'
+
 export function markerIcon(
   category: Category,
-  flags: { selected: boolean; next: boolean; hot: boolean },
+  flags: { selected: boolean; next: boolean; hot: boolean; photoSrc?: string | null },
 ) {
   const classes = [
     'vc-pin',
     flags.selected ? 'is-selected' : '',
     flags.next ? 'is-next' : '',
     flags.hot ? 'is-hot' : '',
+    flags.photoSrc ? 'has-photo' : '',
   ]
     .filter(Boolean)
     .join(' ')
+
+  const head = flags.photoSrc
+    ? `<img class="vc-pin-thumb" src="${flags.photoSrc}" alt="" width="38" height="38">`
+    : CATEGORY_ICON[category]
+  const badge = flags.photoSrc ? `<span class="vc-pin-cam">${CAMERA_SVG}</span>` : ''
 
   return divIcon({
     className: 'vc-marker-wrap',
     html:
       `<div class="${classes}" style="--cat:${CATEGORY_COLOR[category]}">` +
       '<span class="vc-pin-pulse"></span>' +
-      `<span class="vc-pin-head">${CATEGORY_ICON[category]}</span>` +
+      `<span class="vc-pin-head">${head}</span>` +
+      badge +
       '<span class="vc-pin-point"></span>' +
       '</div>',
     iconSize: [44, 52],

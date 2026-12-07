@@ -1,9 +1,19 @@
-import { addedOnDay, asOf, formatShortDay, locations, timelineDays } from '../data/model'
+import { addedOnDay, asOf, formatShortDay, timelineDays, type Location } from '../data/model'
 
-export function DaySlider({ day, onDay, shown }: { day: string; onDay: (day: string) => void; shown: number }) {
+export function DaySlider({
+  day,
+  onDay,
+  shown,
+  universe,
+}: {
+  day: string
+  onDay: (day: string) => void
+  shown: number
+  universe: Location[]
+}) {
   const index = Math.max(0, timelineDays.indexOf(day))
-  const total = asOf(locations, day).length
-  const added = addedOnDay(day)
+  const total = asOf(universe, day).length
+  const added = addedOnDay(day, universe)
   return (
     <div className="day-slider" role="group" aria-label="Timeline by day">
       <div className="day-slider-label" aria-live="polite">

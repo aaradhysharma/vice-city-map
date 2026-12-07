@@ -91,8 +91,28 @@ for (const row of data.blimp_schedule) {
   }
 }
 
+const app = read('../src/App.tsx')
+if (!app.includes('My photos') || !app.includes('photoMode')) fail('Photo mode toggle missing from App')
+const icons = read('../src/map/icons.ts')
+if (!icons.includes('CAMERA_SVG') || !icons.includes('photoSrc')) fail('Photo-mode marker extras missing')
+
+const photosPins = locations.filter((loc) => Array.isArray(loc.photos) && loc.photos.length > 0)
+if (photosPins.length !== 17) fail(`expected 17 pins with photos, found ${photosPins.length}`)
+
+// Photo mode must never move existing pins.
+const frozen = {
+  'gta-vi-festival-mana': [25.8015, -80.2058],
+  'kaseya-center': [25.7814, -80.1881],
+  'kaseya-lot-billboards': [25.7826, -80.1877],
+  'shoreline-wheel': [25.7753, -80.186],
+}
+for (const [id, [lat, lng]] of Object.entries(frozen)) {
+  const loc = locations.find((item) => item.id === id)
+  if (!loc || loc.lat !== lat || loc.lng !== lng) fail(`pin coordinates changed: ${id}`)
+}
+
 if (failed) {
   console.error('FAILED')
   process.exit(1)
 }
-console.log(`OK — ${locations.length} locations, ${photoCount} photos`)
+console.log(`OK — ${locations.length} locations, ${photoCount} photos, ${photosPins.length} photo pins`)

@@ -35,6 +35,7 @@ interface PanelProps {
   onSelect: (id: string) => void
   onHover: (id: string | null) => void
   onClose: () => void
+  photoMode: boolean
   onToggleExpanded: () => void
 }
 
@@ -48,6 +49,7 @@ export function Panel({
   onFilter,
   onSelect,
   onHover,
+  photoMode,
   onClose,
   onToggleExpanded,
 }: PanelProps) {
@@ -90,10 +92,13 @@ export function Panel({
             >
               <span className="chip-ico" aria-hidden="true">{FILTER_EMOJI[item.id]}</span>
               {item.label}
-              <span className="chip-n">{countFor(item.id)}</span>
+              <span className="chip-n">{countFor(item.id, photoMode)}</span>
             </button>
           ))}
         </div>
+        {photoMode ? (
+          <p className="filter-note">My photos is on — only stops with Aadi’s photos are listed. Category chips still apply.</p>
+        ) : null}
         {filter === 'beach' ? (
           <p className="filter-note">Beach includes the hotel parodies, including Hotel Y.</p>
         ) : null}
