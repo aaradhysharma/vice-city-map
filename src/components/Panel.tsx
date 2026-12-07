@@ -22,6 +22,7 @@ import {
   CATEGORY_ORDER,
   filterAccent,
 } from '../map/icons'
+import { PhotoGallery } from './PhotoGallery'
 
 interface PanelProps {
   filter: FilterId
@@ -191,6 +192,9 @@ function Detail({
       ) : null}
       {location.parodyOf ? <p className="parody">{location.parodyOf}</p> : null}
       <p className="address">{location.address}</p>
+      {location.photos && location.photos.length > 0 ? (
+        <PhotoGallery photos={location.photos} name={location.name} />
+      ) : null}
       <h3>What’s here</h3>
       <ul className="facts">
         {location.whats_here.map((item) => (
