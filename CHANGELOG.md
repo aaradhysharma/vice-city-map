@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.8.1 — 2026-12-07
+- List panel footer removed (mobile and desktop): the "Marketing and parody prototypes…" line, the duplicate "Marketing + parody IRL prototypes only…" paragraph and the "v2.8.0 · Dates use Miami time · Map: OpenFreeMap © OpenMapTiles, OpenStreetMap" line are gone from the bottom of the list. No copy of that text is left in the panel.
+- Map credit: the required OpenFreeMap / © OpenMapTiles / © OpenStreetMap credit is now a small ⓘ button in a map corner, collapsed by default. Tap it to read the credit; tap again, tap elsewhere or press Esc to close it. On mobile it sits bottom-left just above the collapsed list sheet (hidden while the sheet is open); on desktop it sits in the bottom-right corner below the day slider.
+- No pins, coordinates, photos, colors or filters changed.
+
 ## v2.8.0 — 2026-12-07
 - GTA VI map palette: the basemap is now a custom vector map (OpenFreeMap tiles, keyless, drawn with MapLibre GL under the Leaflet pins) styled to match the look of the in-game pause map instead of a tinted street map. Day palette (default): grey-lilac ground #AAB4BC, pale lilac streets #CECFD8, cream interstates #EFE6C8, steel-blue buildings #96AAC4 / #7A94BA, cyan water #38ACCC with a darker bank line #0088A8, green parks #6CA48C, grey condensed capital place names. Colours follow public measurements of the in-game map; beach, rail and label tones are our own picks.
 - Night map: an optional "Night map" switch in the legend (remembered on this device) uses the in-game night look: navy ground #101433, indigo streets #484A82, indigo-blue water #2E3170, slate buildings #404C78, deep-teal parks #0B4A46. Day stays the default so the map is not gloomy.

@@ -1,9 +1,7 @@
 import { useEffect, type CSSProperties } from 'react'
 import type { BlimpStop, FilterId, Location } from '../data/model'
 import {
-  APP_VERSION,
   blimpSchedule,
-  disclaimer,
   formatDay,
   formatUpdated,
   isScheduledHere,
@@ -108,15 +106,6 @@ export function Panel({
         />
       </div>
 
-      <footer className="colophon">
-        <p className="disclaimer">
-          Marketing and parody prototypes. Fan and press matches — no story spoilers.
-        </p>
-        <p className="fine">{disclaimer}</p>
-        <p className="fine">
-          v{APP_VERSION} · Dates use Miami time · Map: OpenFreeMap © OpenMapTiles, OpenStreetMap
-        </p>
-      </footer>
     </aside>
   )
 }

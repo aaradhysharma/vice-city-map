@@ -208,6 +208,7 @@ export function MapCanvas({
         minZoom={8}
         maxZoom={18}
         zoomControl={false}
+        attributionControl={false}
         maxBounds={[
           [24.4, -82.2],
           [27.6, -79.2],

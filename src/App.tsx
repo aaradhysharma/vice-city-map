@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { MapCanvas } from './components/MapCanvas'
+import { MapCredit } from "./components/MapCredit"
 import { Panel } from './components/Panel'
 import { DaySlider } from './components/DaySlider'
 import { Brand } from './components/Brand'
@@ -139,6 +140,7 @@ export function App() {
           onClear={clearSelection}
         />
         <div className="vignette" aria-hidden="true" />
+        <MapCredit />
         <Brand />
         <button type="button" className="map-fit" onClick={showAll}>
           All stops

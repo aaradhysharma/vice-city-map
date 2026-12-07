@@ -4,7 +4,7 @@ import { setWorkerUrl } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import '@maplibre/maplibre-gl-leaflet'
 import { useMap } from 'react-leaflet'
-import { MAP_ATTRIBUTION, gtaStyle, type MapMode } from '../map/gtaStyle'
+import { gtaStyle, type MapMode } from '../map/gtaStyle'
 
 setWorkerUrl(new URL(workerUrl, window.location.href).href)
 
@@ -25,10 +25,7 @@ export function GlBasemap({ mode, onReady }: { mode: MapMode; onReady: () => voi
     layerRef.current = layer
     const gl = layer.getMaplibreMap()
     gl.once('load', onReady)
-    map.attributionControl.addAttribution(MAP_ATTRIBUTION)
-    if (window.matchMedia('(max-width: 860px)').matches) map.attributionControl.setPrefix(false)
     return () => {
-      map.attributionControl.removeAttribution(MAP_ATTRIBUTION)
       map.removeLayer(layer)
       layerRef.current = null
     }

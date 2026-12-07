@@ -27,8 +27,8 @@ console.log(`version: ${pkg.version}`)
 if (data.version !== pkg.version) fail(`locations.json version ${data.version} != package ${pkg.version}`)
 if (!model.includes(`export const APP_VERSION = '${pkg.version}'`)) fail('APP_VERSION drift')
 if (!panel.includes('Mark 3')) fail('Mark 3 label missing')
-if (!panel.includes('Marketing and parody prototypes. Fan and press matches — no story spoilers.')) {
-  fail('footer disclaimer missing')
+if (panel.includes('colophon') || panel.includes('Marketing')) {
+  fail('panel footer should stay removed (v2.8.1)')
 }
 
 // Pins are never removed. Every id that has ever shipped must still be present.

@@ -2108,3 +2108,61 @@ body,
 .panel-scroll {
   scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
 }
+
+/* ---- v2.8.1 compact ⓘ credit, collapsed by default ---- */
+.map-credit {
+  position: absolute;
+  z-index: 1100;
+  right: 8px;
+  bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border-radius: 13px;
+  color: #e9eaf2;
+  font-family: var(--sans);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.map-credit.is-open {
+  padding: 2px 2px 2px 9px;
+  background: rgba(33, 34, 49, 0.86);
+  box-shadow: 0 4px 12px rgba(10, 12, 30, 0.35);
+}
+
+.map-credit-text a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.map-credit-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(33, 34, 49, 0.82);
+  color: #e9eaf2;
+  box-shadow: 0 2px 8px rgba(10, 12, 30, 0.35);
+}
+
+.map-credit-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 860px) {
+  .map-credit {
+    right: auto;
+    left: 8px;
+    bottom: calc(max(8px, env(safe-area-inset-bottom, 0px)) + 58px);
+  }
+
+  .map-shell.is-sheet-open .map-credit {
+    display: none;
+  }
+}
