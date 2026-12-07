@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { MapCanvas } from './components/MapCanvas'
 import { Panel } from './components/Panel'
 import { DaySlider } from './components/DaySlider'
+import { Brand } from './components/Brand'
 import { Legend } from './components/Legend'
 import {
   hasPhotos,
@@ -121,6 +122,7 @@ export function App() {
           onClear={clearSelection}
         />
         <div className="vignette" aria-hidden="true" />
+        <Brand />
         <button type="button" className="map-fit" onClick={showAll}>
           All stops
         </button>

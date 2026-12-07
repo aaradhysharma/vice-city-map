@@ -7,7 +7,6 @@
   --line: rgba(42, 22, 56, 0.12);
   --paper: #fffaf6;
   --sans: "Instrument Sans", "Avenir Next", "Segoe UI", sans-serif;
-  --serif: Fraunces, Georgia, "Times New Roman", serif;
   --pink: #ff2f86;
   --cyan: #0c8f8c;
   --amber: #e39b00;
@@ -335,29 +334,6 @@ button {
   letter-spacing: 0.12em;
 }
 
-.title-main {
-  display: block;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 46px;
-  line-height: 0.88;
-  letter-spacing: -0.035em;
-  color: #ff2f86;
-}
-
-.title-sub {
-  display: block;
-  margin-top: 8px;
-  font-family: var(--sans);
-  font-style: normal;
-  font-weight: 600;
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #0c8f8c;
-}
-
 h1 {
   margin: 0;
 }
@@ -647,17 +623,6 @@ h1 {
   color: var(--text);
 }
 
-.detail h2 {
-  margin: 6px 0 0;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 28px;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
-  color: #ff2f86;
-}
-
 .real-name {
   margin: 6px 0 0;
   color: var(--ink);
@@ -787,10 +752,6 @@ h1 {
   .panel {
     width: 360px;
   }
-
-  .title-main {
-    font-size: 40px;
-  }
 }
 
 @media (max-width: 860px) {
@@ -837,10 +798,6 @@ h1 {
     margin-bottom: 8px;
   }
 
-  .title-main {
-    font-size: 32px;
-  }
-
   .dek {
     display: none;
   }
@@ -884,9 +841,6 @@ h1 {
 }
 
 @media (max-height: 740px) and (min-width: 861px) {
-  .title-main {
-    font-size: 36px;
-  }
 
   .mast {
     margin-bottom: 10px;
@@ -899,7 +853,7 @@ h1 {
 .day-slider em{font-style:normal;font-weight:700;color:#ff6fb5;margin-left:.2rem}
 .day-slider input[type=range]{width:100%;height:18px;margin:0;accent-color:#ff3d9a;cursor:pointer}
 @media (max-width:860px){.day-slider{right:auto;left:8px;top:max(8px,env(safe-area-inset-top));bottom:auto;width:140px;padding:4px 8px 2px}}
-@media (max-width:860px){.panel:not(.is-expanded) .mast,.panel:not(.is-expanded) .colophon,.panel:not(.is-expanded) .peek-next,.panel:not(.is-expanded) .filter-note{display:none}.panel:not(.is-expanded) .filters{flex-wrap:nowrap;overflow-x:auto;margin-bottom:0}.panel:not(.is-expanded) .sheet-toggle{margin-bottom:6px}}
+@media (max-width:860px){.panel:not(.is-expanded) .mast,.panel:not(.is-expanded) .colophon,.panel:not(.is-expanded) .peek-next,.panel:not(.is-expanded) .filter-note{display:none}.panel:not(.is-expanded) .sheet-toggle{margin-bottom:6px}}
 @media (min-width:861px){.day-slider{bottom:30px}}
 
 
@@ -1529,5 +1483,154 @@ h1 {
   .vc-blip.is-selected .vc-blip-ring,
   .vc-blip-wp {
     animation: none;
+  }
+}
+
+/* ---- v2.7.0 atlas basemap, logotype, pause-menu panel ---- */
+:root {
+  --script: Yellowtail, "Brush Script MT", cursive;
+}
+
+/* Esri World Street Map (keyless), warmed up and teal-shifted so it reads like a printed game atlas. Stays light. */
+.atlas-tiles {
+  filter: sepia(0.1) saturate(1.5) hue-rotate(-13deg) brightness(1.05) contrast(1.02);
+}
+
+.leaflet-container {
+  background: #9fe3e6;
+}
+
+.leaflet-control-attribution {
+  background: rgba(255, 250, 246, 0.9) !important;
+}
+
+.brand {
+  position: absolute;
+  z-index: 1100;
+  top: 14px;
+  left: 456px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 0 rgba(26, 16, 40, 0.5)) drop-shadow(0 6px 10px rgba(255, 47, 134, 0.35));
+}
+
+.brand-script {
+  padding: 0 4px 2px 0;
+  font-family: var(--script);
+  font-size: 44px;
+  line-height: 1;
+  background: linear-gradient(100deg, #ff2f86 10%, #ff6a3d 60%, #ffb02e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #fff;
+  paint-order: stroke fill;
+}
+
+.brand-irl {
+  margin-bottom: 7px;
+  padding: 1px 8px 0;
+  border-radius: 5px;
+  background: #1a1028;
+  color: #fff;
+  font-family: var(--game);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  box-shadow: 0 0 0 1.5px #fff;
+}
+
+.panel {
+  border: 2px solid rgba(255, 47, 134, 0.55);
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(255, 253, 250, 0.97), rgba(255, 241, 246, 0.95));
+}
+
+.panel-top {
+  padding-top: 14px;
+}
+
+.mast::before {
+  height: 4px;
+  width: 56px;
+}
+
+.eyebrow {
+  font-family: var(--game);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+}
+
+.mark {
+  border-radius: 5px;
+  padding: 1px 8px 0;
+  background: linear-gradient(90deg, #ff2f86, #ff7a18);
+  letter-spacing: 0.14em;
+}
+
+.dek {
+  margin-top: 4px;
+}
+
+.section-label {
+  font-family: var(--game);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: #a5105c;
+}
+
+.section-label .section-count {
+  font-size: 15px;
+}
+
+.stop,
+.flyover {
+  border-radius: 12px;
+}
+
+.stop-name,
+.flyover-venue {
+  font-family: var(--game);
+  font-size: 19px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sheet-toggle {
+  font-family: var(--game);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1100px) and (min-width: 861px) {
+  .brand {
+    left: 392px;
+  }
+}
+
+@media (max-width: 860px) {
+  .brand {
+    top: 7px;
+    left: 156px;
+    gap: 5px;
+  }
+
+  .brand-script {
+    font-size: 32px;
+    -webkit-text-stroke-width: 1.2px;
+  }
+
+  .brand-irl {
+    margin-bottom: 5px;
+    font-size: 15px;
+    padding: 1px 6px 0;
   }
 }

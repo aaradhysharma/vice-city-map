@@ -114,7 +114,7 @@ export function Panel({
         </p>
         <p className="fine">{disclaimer}</p>
         <p className="fine">
-          v{APP_VERSION} · Dates use Miami time · Map © OpenStreetMap contributors © CARTO
+          v{APP_VERSION} · Dates use Miami time · Tiles © Esri
         </p>
       </footer>
     </aside>
