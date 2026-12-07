@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import type { MapMode } from '../map/gtaStyle'
 import { countFor, type FilterId } from '../data/model'
 import { CATEGORY_COLOR, CATEGORY_GLYPH, CATEGORY_LABEL, CATEGORY_ORDER } from '../map/icons'
 
@@ -8,12 +9,16 @@ const MAP_SVG =
 export function Legend({
   filter,
   photoMode,
+  mode,
+  onMode,
   open,
   onFilter,
   onToggle,
 }: {
   filter: FilterId
   photoMode: boolean
+  mode: MapMode
+  onMode: (mode: MapMode) => void
   open: boolean
   onFilter: (filter: FilterId) => void
   onToggle: () => void
@@ -39,6 +44,14 @@ export function Legend({
           Legend
           <span>tap to filter</span>
         </p>
+        <div className="mode-switch" role="group" aria-label="Map time of day">
+          <button type="button" aria-pressed={mode === 'day'} onClick={() => onMode('day')}>
+            Day map
+          </button>
+          <button type="button" aria-pressed={mode === 'night'} onClick={() => onMode('night')}>
+            Night map
+          </button>
+        </div>
         <ul>
           <li>
             <button

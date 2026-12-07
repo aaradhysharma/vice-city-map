@@ -4,6 +4,7 @@ import { Panel } from './components/Panel'
 import { DaySlider } from './components/DaySlider'
 import { Brand } from './components/Brand'
 import { Legend } from './components/Legend'
+import type { MapMode } from './map/gtaStyle'
 import {
   hasPhotos,
   locationForVenue,
@@ -21,6 +22,21 @@ export function App() {
   const [filter, setFilter] = useState<FilterId>('all')
   const [photoMode, setPhotoMode] = useState(false)
   const [legendOpen, setLegendOpen] = useState(false)
+  const [mode, setMode] = useState<MapMode>(() => {
+    try {
+      return localStorage.getItem('vcm.mode') === 'night' ? 'night' : 'day'
+    } catch {
+      return 'day'
+    }
+  })
+  const chooseMode = (next: MapMode) => {
+    setMode(next)
+    try {
+      localStorage.setItem('vcm.mode', next)
+    } catch {
+      /* private mode */
+    }
+  }
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hoverId, setHoverId] = useState<string | null>(null)
   const [expanded, setExpanded] = useState(false)
@@ -105,7 +121,7 @@ export function App() {
       : `${visible.length} stops shown.`
 
   return (
-    <div className="app">
+    <div className={mode === 'night' ? 'app is-night' : 'app'}>
       <p className="sr-only" aria-live="polite">
         {live}
       </p>
@@ -118,6 +134,7 @@ export function App() {
           fitTick={fitTick}
           sheetExpanded={expanded}
           photoMode={photoMode}
+          mode={mode}
           onSelect={selectLocation}
           onClear={clearSelection}
         />
@@ -143,6 +160,8 @@ export function App() {
         <Legend
           filter={filter}
           photoMode={photoMode}
+          mode={mode}
+          onMode={chooseMode}
           open={legendOpen}
           onFilter={chooseFilter}
           onToggle={() => setLegendOpen((open) => !open)}

@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.8.0 — 2026-12-07
+- GTA VI map palette: the basemap is now a custom vector map (OpenFreeMap tiles, keyless, drawn with MapLibre GL under the Leaflet pins) styled to match the look of the in-game pause map instead of a tinted street map. Day palette (default): grey-lilac ground #AAB4BC, pale lilac streets #CECFD8, cream interstates #EFE6C8, steel-blue buildings #96AAC4 / #7A94BA, cyan water #38ACCC with a darker bank line #0088A8, green parks #6CA48C, grey condensed capital place names. Colours follow public measurements of the in-game map; beach, rail and label tones are our own picks.
+- Night map: an optional "Night map" switch in the legend (remembered on this device) uses the in-game night look: navy ground #101433, indigo streets #484A82, indigo-blue water #2E3170, slate buildings #404C78, deep-teal parks #0B4A46. Day stays the default so the map is not gloomy.
+- UI to match: dark translucent navy panels (#212231) with white text, Barlow Condensed capitals and Inter body text (both bundled), pink accent #FB74A5 for the selected stop, tabs and the SET WAYPOINT button, cyan #37D6E6 for the selected-stop dashed ring and card kicker, and a pale highlight bar for the selected row.
+- Blips: white rounded tiles with a dark outline and a small pointer (coloured glyph per category) instead of coloured discs. Selected pin turns pink with a dashed cyan ring and the bobbing waypoint arrow. Camera badge on photo pins stays.
+- Attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" (plus Leaflet on desktop). Esri tiles and the old atlas tint are gone. No API keys. The map code loads as its own chunk, so the stop list and panel show first.
+- No pins, coordinates, photos, the day slider or the legend filter were changed.
+
 ## v2.7.1 — 2026-12-07
 - Mobile map credit: the Leaflet/Esri attribution no longer floats mid-screen. It is a single tiny, semi-transparent line ("Leaflet | Tiles © Esri") tucked in the bottom-left corner just above the sheet. The long Esri source list was what made it wrap into a block; the license credit is kept. When the stop list is open, the floating line hides and the same credit stays in the sheet footer.
 - Day slider: still opens on the latest pin date (Dec 5), not calendar today (Dec 7). That is intentional — the slider is a timeline of when pins were added, and no pin has been added since Dec 5.

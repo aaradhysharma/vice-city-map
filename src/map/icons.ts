@@ -17,21 +17,21 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   shop: 'Shop',
 }
 
-/** One colour per category, kept bright against the pastel basemap. */
+/** One glyph colour per category. Blips are white game-style tiles, so these stay deep enough to read on white. */
 export const CATEGORY_COLOR: Record<Category, string> = {
-  blimp: '#f5a800',
-  arena: '#ff2f86',
-  stadium: '#ff5a1f',
-  ads: '#00a99a',
+  blimp: '#d98a00',
+  arena: '#e0226f',
+  stadium: '#e8480f',
+  ads: '#008f84',
   art: '#7a3ff2',
-  beach: '#0090e8',
-  hotel: '#ff4f9a',
-  event: '#4fa000',
+  beach: '#0078c8',
+  hotel: '#e83e8c',
+  event: '#3f8a00',
   cars: '#2454ff',
-  club: '#d10a5c',
-  restaurant: '#ff7a18',
+  club: '#c2074f',
+  restaurant: '#e86a08',
   landmark: '#5b2dff',
-  shop: '#0d9b8a',
+  shop: '#0b8576',
 }
 
 export const CATEGORY_ORDER: Category[] = [
@@ -130,8 +130,8 @@ export function markerIcon(
       badge +
       waypoint +
       '</div>',
-    iconSize: [34, 34],
-    iconAnchor: [17, 17],
-    tooltipAnchor: [0, -20],
+    iconSize: [34, 42],
+    iconAnchor: [17, 38],
+    tooltipAnchor: [0, -38],
   })
 }

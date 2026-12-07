@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react'
 import { latLngBounds, point, type Map as LeafletMap } from 'leaflet'
-import { MapContainer, Marker, TileLayer, Tooltip, ZoomControl, useMap } from 'react-leaflet'
+import { MapContainer, Marker, Tooltip, ZoomControl, useMap } from 'react-leaflet'
 import { hasPhotos, type Location } from '../data/model'
 import { CATEGORY_LABEL, markerIcon } from '../map/icons'
+import type { MapMode } from '../map/gtaStyle'
+const GlBasemap = lazy(() => import('./GlBasemap').then((m) => ({ default: m.GlBasemap })))
 
 interface MapCanvasProps {
   visible: Location[]
@@ -12,6 +14,7 @@ interface MapCanvasProps {
   fitTick: number
   sheetExpanded: boolean
   photoMode: boolean
+  mode: MapMode
   onSelect: (id: string) => void
   onClear: () => void
 }
@@ -172,6 +175,7 @@ export function MapCanvas({
   fitTick,
   sheetExpanded,
   photoMode,
+  mode,
   onSelect,
   onClear,
 }: MapCanvasProps) {
@@ -179,6 +183,7 @@ export function MapCanvas({
   const [tileSlow, setTileSlow] = useState(false)
   const [coarse, setCoarse] = useState(false)
   const selected = visible.find((location) => location.id === selectedId) ?? null
+  const markReady = useCallback(() => setTilesReady(true), [])
 
   useEffect(() => {
     const media = window.matchMedia('(pointer: coarse)')
@@ -211,13 +216,9 @@ export function MapCanvas({
         scrollWheelZoom
       >
         <ZoomControl position="topright" />
-        <TileLayer
-          attribution='Tiles © <a href="https://www.esri.com/" target="_blank" rel="noreferrer">Esri</a>'
-          url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}"
-          maxNativeZoom={19}
-          className="atlas-tiles"
-          eventHandlers={{ load: () => setTilesReady(true) }}
-        />
+        <Suspense fallback={null}>
+          <GlBasemap mode={mode} onReady={markReady} />
+        </Suspense>
         <MapController
           visible={visible}
           selected={selected}

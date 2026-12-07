@@ -42,7 +42,7 @@ npm run preview
 
 `npm test` checks that the JSON still has 25 stops, the NINE1NINE mapping, 5 blimp dates, and that the next flyover from 2026-10-26 is Hard Rock Stadium. `npm run preview` serves the production build on the same port.
 
-Map tiles are Esri’s World Street Map (bright, no API key). CARTO raster tiles watermark without a key, so they aren’t used. The page itself is static once loaded. Tiles still need a network connection.
+Map tiles are OpenFreeMap vector tiles (OpenMapTiles schema, OpenStreetMap data, no API key), drawn with our own MapLibre GL style in src/map/gtaStyle.ts. The palette is modelled on the GTA VI pause map (day by default, night optional). The page itself is static once loaded. Tiles still need a network connection.
 
 ## Deploy
 
