@@ -6,6 +6,7 @@
 - UI to match: dark translucent navy panels (#212231) with white text, Barlow Condensed capitals and Inter body text (both bundled), pink accent #FB74A5 for the selected stop, tabs and the SET WAYPOINT button, cyan #37D6E6 for the selected-stop dashed ring and card kicker, and a pale highlight bar for the selected row.
 - Blips: white rounded tiles with a dark outline and a small pointer (coloured glyph per category) instead of coloured discs. Selected pin turns pink with a dashed cyan ring and the bobbing waypoint arrow. Camera badge on photo pins stays.
 - Attribution: "OpenFreeMap © OpenMapTiles Data from OpenStreetMap" (plus Leaflet on desktop). Esri tiles and the old atlas tint are gone. No API keys. The map code loads as its own chunk, so the stop list and panel show first.
+- My photos is now the default view: the map opens showing only the 17 pins that have Aadi's photos (camera-badged). Tap All stops (or turn My photos off) to see all 57. Nothing is removed; this is only the opening filter.
 - No pins, coordinates, photos, the day slider or the legend filter were changed.
 
 ## v2.7.1 — 2026-12-07

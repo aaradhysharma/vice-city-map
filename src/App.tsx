@@ -20,7 +20,7 @@ import { CAMERA_SVG } from './map/icons'
 
 export function App() {
   const [filter, setFilter] = useState<FilterId>('all')
-  const [photoMode, setPhotoMode] = useState(false)
+  const [photoMode, setPhotoMode] = useState(true)
   const [legendOpen, setLegendOpen] = useState(false)
   const [mode, setMode] = useState<MapMode>(() => {
     try {
