@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.9.3 — 2026-12-08
+- Hotel Y (pin `w-south-beach`): Aadi's 4:10pm Nov 26 shot of the martini-glass and pink hibiscus Hotel Y wrap on the tower is now the pin's first, lead photo. It is the photo shown in the pin's blip. The 4:06pm tower shot and the beach hut photo stay on the pin, in that order after it. Resized to 1600px WebP (quality 80) with 160px and 480px thumbnails, all metadata stripped, original not committed. No pins added, removed or moved.
+
 ## v2.9.2 — 2026-12-08
 - Hotel Y photos (pin `w-south-beach`, the former W South Beach at 2201 Collins Ave): two of Aadi's Nov 26 photos. A beach hut with the pink VI palm logo, chairs and umbrellas on the sand (3:49pm; the right edge was cropped to leave out a passer-by), and the giant Hotel Y wrap on the tower with the martini glass and "Why stay anywhere else?" (4:06pm). The tower shot's geotag is about 380 m from the pin, but it clearly shows the Hotel Y banner, so it went on this pin.
 - Airport billboard (pin `mia-central-garden`, Vice City at MIA): Aadi's Dec 6, 4:47am night shot through a car windshield of a large GTA VI billboard on a building by the terminal, about 220 m from this existing MIA pin.

@@ -1,5 +1,5 @@
 {
-  "version": "2.9.2",
+  "version": "2.9.3",
   "updated": "2026-12-07",
   "theme": "bright-vice",
   "disclaimer": "Marketing + parody IRL prototypes only — no game story spoilers. Matches are fan/press-reported, not Rockstar-official unless noted.",
@@ -316,11 +316,11 @@
       "addedOn": "2026-10-26",
       "photos": [
         {
-          "src": "/photos/w-south-beach-1.webp",
+          "src": "/photos/w-south-beach-3.webp",
           "takenOn": "2026-11-26",
-          "caption": "Beach hut with the pink VI palm logo, chairs and umbrellas on the sand — Aadi's photo",
-          "width": 1600,
-          "height": 1379
+          "caption": "Angled view of the Hotel Y wrap on the tower, martini glass and pink hibiscus — Aadi's photo",
+          "width": 1200,
+          "height": 1600
         },
         {
           "src": "/photos/w-south-beach-2.webp",
@@ -328,6 +328,13 @@
           "caption": "Giant Hotel Y wrap on the tower: martini glass and 'Why stay anywhere else?' — Aadi's photo",
           "width": 1200,
           "height": 1600
+        },
+        {
+          "src": "/photos/w-south-beach-1.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Beach hut with the pink VI palm logo, chairs and umbrellas on the sand — Aadi's photo",
+          "width": 1600,
+          "height": 1379
         }
       ]
     },
