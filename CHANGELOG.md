@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.9.6 — 2026-12-08
+- Visitor stats: added Vercel Web Analytics with the `@vercel/analytics` package (v2.0.1). `<Analytics />` from `@vercel/analytics/react` is rendered once next to `<App />` in `src/main.tsx`. It adds a small script that loads deferred from `/_vercel/insights/script.js` after the page, so it does not block the map or touch gestures. No map, pin, photo or UI changes.
+- Web Analytics only counts visits in aggregate (page views, visitors, country, device, referrer). It does not identify people by name. It starts collecting once Web Analytics is turned on for the project in Vercel.
+
 ## v2.9.5 — 2026-12-08
 - Photo-taken dates removed everywhere: the date under the enlarged photo in a pin card's photo viewer, the pink date badge on each tile in the All photos grid (and its screen-reader label), and the date chip next to the place name in the All photos viewer. Their styles were removed too.
 - The `takenOn` field was dropped from all 38 photos in the public data. check-data now fails if a photo carries `takenOn`.

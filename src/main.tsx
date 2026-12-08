@@ -14,8 +14,14 @@ import 'leaflet/dist/leaflet.css'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import './styles.css'
 import { App } from './App'
+import { Analytics } from '@vercel/analytics/react'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Root element missing')
 
-createRoot(root).render(<App />)
+createRoot(root).render(
+  <>
+    <App />
+    <Analytics />
+  </>,
+)
