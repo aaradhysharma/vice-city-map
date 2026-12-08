@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react'
 import { latLngBounds, point, type Map as LeafletMap } from 'leaflet'
 import { MapContainer, Marker, Tooltip, ZoomControl, useMap } from 'react-leaflet'
-import { hasPhotos, type Location } from '../data/model'
+import { hasPhotos, thumbSrc, type Location } from '../data/model'
 import { CATEGORY_LABEL, markerIcon } from '../map/icons'
 import type { MapMode } from '../map/gtaStyle'
 const GlBasemap = lazy(() => import('./GlBasemap').then((m) => ({ default: m.GlBasemap })))
@@ -23,7 +23,8 @@ function mapPadding() {
   const panel = document.querySelector('.panel')
   const rect = panel?.getBoundingClientRect()
   if (window.innerWidth < 860) {
-    const covered = rect ? Math.min(rect.height + 18, window.innerHeight * 0.72) : 230
+    const shown = rect ? Math.max(0, window.innerHeight - rect.top) : 212
+    const covered = Math.min(shown + 18, window.innerHeight * 0.6)
     return { left: 18, top: 16, right: 18, bottom: covered }
   }
   const left = rect ? Math.round(rect.right + 24) : 448
@@ -92,7 +93,8 @@ function MapController({
   useEffect(() => {
     if (selected) return
     fitAll(map, visible)
-  }, [map, visible, selected, fitTick, sheetExpanded])
+    // Opening or dragging the list sheet must not move the map: only a new stop set or "All stops" refits.
+  }, [map, visible, selected, fitTick])
 
   return null
 }
@@ -214,6 +216,7 @@ export function MapCanvas({
           [27.6, -79.2],
         ]}
         maxBoundsViscosity={0.65}
+        bounceAtZoomLimits={false}
         scrollWheelZoom
       >
         <ZoomControl position="topright" />
@@ -235,7 +238,7 @@ export function MapCanvas({
             hot={location.id === hoverId}
             isNext={location.id === nextVenueId}
             coarse={coarse}
-            photoSrc={photoMode ? (location.photos?.[0]?.src ?? null) : null}
+            photoSrc={photoMode && location.photos?.[0] ? thumbSrc(location.photos[0].src, 160) : null}
             onSelect={onSelect}
           />
         ))}

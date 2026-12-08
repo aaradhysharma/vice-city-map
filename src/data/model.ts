@@ -1,6 +1,6 @@
 import raw from './locations.json'
 
-export const APP_VERSION = '2.8.1'
+export const APP_VERSION = '2.9.0'
 
 export type Category =
   | 'arena'
@@ -28,6 +28,11 @@ export interface Photo {
   caption: string
   width: number
   height: number
+}
+
+/** Small copies live in /photos/thumbs/<size>/ (see scripts/make_thumbs.py): 160 for blips, 480 for strips and grids. */
+export function thumbSrc(src: string, size: 160 | 480): string {
+  return src.replace('/photos/', `/photos/thumbs/${size}/`)
 }
 
 export interface Location {

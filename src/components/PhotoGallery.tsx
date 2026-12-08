@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Photo } from '../data/model'
-import { formatShortDay } from '../data/model'
+import { formatShortDay, thumbSrc } from '../data/model'
 
 export function PhotoGallery({ photos, name }: { photos: Photo[]; name: string }) {
   const [open, setOpen] = useState<number | null>(null)
@@ -49,10 +49,10 @@ export function PhotoGallery({ photos, name }: { photos: Photo[]; name: string }
               }}
             >
               <img
-                src={photo.src}
+                src={thumbSrc(photo.src, 480)}
                 alt={photo.caption}
-                width={photo.width}
-                height={photo.height}
+                width={Math.round(photo.width >= photo.height ? 480 : (480 * photo.width) / photo.height)}
+                height={Math.round(photo.width >= photo.height ? (480 * photo.height) / photo.width : 480)}
                 loading="lazy"
                 decoding="async"
               />

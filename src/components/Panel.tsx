@@ -1,4 +1,4 @@
-import { useEffect, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, type CSSProperties } from 'react'
 import type { BlimpStop, FilterId, Location } from '../data/model'
 import {
   blimpSchedule,
@@ -12,6 +12,7 @@ import {
 } from '../data/model'
 import { CATEGORY_COLOR, CATEGORY_GLYPH, CATEGORY_LABEL } from '../map/icons'
 import { PhotoGallery } from './PhotoGallery'
+import { useSheetDrag, type Snap } from './useSheetDrag'
 
 interface PanelProps {
   filter: FilterId
@@ -19,13 +20,13 @@ interface PanelProps {
   selected: Location | null
   today: string
   next: BlimpStop | null
-  expanded: boolean
+  snap: Snap
+  onSnap: (snap: Snap) => void
   onFilter: (filter: FilterId) => void
   onSelect: (id: string) => void
   onHover: (id: string | null) => void
   onClose: () => void
   photoMode: boolean
-  onToggleExpanded: () => void
 }
 
 export function Panel({
@@ -34,23 +35,26 @@ export function Panel({
   selected,
   today,
   next,
-  expanded,
+  snap,
+  onSnap,
   onFilter,
   onSelect,
   onHover,
   photoMode,
   onClose,
-  onToggleExpanded,
 }: PanelProps) {
+  const ref = useRef<HTMLElement>(null)
+  const expanded = snap !== 'peek'
+  const { handleProps } = useSheetDrag(ref, snap, onSnap)
+  const toggle = useCallback(() => onSnap(snap === 'peek' ? 'half' : 'peek'), [onSnap, snap])
   return (
-    <aside className={expanded ? 'panel is-expanded' : 'panel'} aria-label="Locations">
-      <div className="panel-top">
-        <button
-          type="button"
-          className="sheet-toggle"
-          aria-expanded={expanded}
-          onClick={onToggleExpanded}
-        >
+    <aside
+      ref={ref}
+      className={`panel snap-${snap}${expanded ? ' is-expanded' : ''}`}
+      aria-label="Locations"
+    >
+      <div className="panel-top" {...handleProps}>
+        <button type="button" className="sheet-toggle" aria-expanded={expanded} onClick={toggle}>
           <span className="grab" aria-hidden="true" />
           {expanded ? 'Hide list' : 'Blimp schedule & stops'}
         </button>

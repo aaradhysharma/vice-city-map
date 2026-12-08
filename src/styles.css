@@ -2166,3 +2166,165 @@ body,
     display: none;
   }
 }
+
+/* ---- v2.9.0 phone smoothness: draggable sheet, no blur-behind, bigger tap targets ---- */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+button,
+.legend-row,
+.stop {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.map-fit,
+.photo-mode,
+.legend-toggle,
+.leaflet-control-zoom a,
+.panel-top,
+.day-slider {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Blur-behind on top of a moving WebGL canvas re-blurs every frame. The surfaces are near opaque already. */
+.panel,
+.map-fit,
+.photo-mode,
+.legend,
+.legend-toggle,
+.tile-status,
+.day-slider,
+.leaflet-control-zoom a {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.panel {
+  background: rgba(33, 34, 49, 0.97);
+}
+
+.day-slider {
+  background: rgba(20, 21, 34, 0.92);
+}
+
+@media (max-width: 860px) {
+  .panel {
+    --sheet-h: min(88dvh, 780px);
+    height: var(--sheet-h);
+    transform: translate3d(0, calc(100% - 54px), 0);
+    transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.24, 1);
+    will-change: transform;
+    box-shadow: 0 -6px 18px rgba(10, 12, 30, 0.4);
+    contain: layout style;
+  }
+
+  .panel.is-expanded {
+    height: var(--sheet-h);
+  }
+
+  .panel.snap-half {
+    transform: translate3d(0, calc(100% - 46dvh), 0);
+  }
+
+  .panel.snap-full {
+    transform: none;
+  }
+
+  .panel.is-dragging,
+  .panel.is-dragging * {
+    cursor: grabbing;
+  }
+
+  .panel:not(.is-expanded).is-dragging .panel-scroll {
+    display: block;
+  }
+
+  .panel-top {
+    padding-top: 8px;
+    touch-action: none;
+    cursor: grab;
+  }
+
+  .sheet-toggle {
+    min-height: 40px;
+    margin-bottom: 4px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .grab {
+    width: 44px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.4);
+  }
+
+  .panel-scroll {
+    padding-bottom: 12px;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .panel.snap-half .panel-scroll {
+    /* The lower part of the sheet sits below the screen edge; pad so the last stop scrolls into view. */
+    padding-bottom: calc(var(--sheet-h) - 46dvh + 12px);
+  }
+
+  /* 44px tap targets, re-spaced down the right edge */
+  .leaflet-control-zoom a {
+    width: 44px !important;
+    height: 44px !important;
+    line-height: 42px !important;
+  }
+
+  .map-fit {
+    top: 116px;
+    height: 44px;
+    padding: 0 14px;
+    font-size: 16px;
+  }
+
+  .photo-mode {
+    top: 168px;
+    height: 44px;
+    padding: 0 12px 0 10px;
+    font-size: 16px;
+  }
+
+  .legend-toggle {
+    top: 220px;
+    height: 44px;
+    padding: 0 12px 0 10px;
+    font-size: 17px;
+  }
+
+  .legend {
+    top: 272px;
+    max-height: calc(100dvh - 272px - 80px);
+  }
+
+  .legend-row {
+    min-height: 38px;
+  }
+
+  .mode-switch button {
+    height: 36px;
+  }
+
+  .day-slider input[type="range"] {
+    height: 26px;
+  }
+
+  .day-slider {
+    width: 148px;
+  }
+}
+
+/* Long lists: skip layout and paint for rows that are off screen. */
+.stops > li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 76px;
+}

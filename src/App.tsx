@@ -5,6 +5,7 @@ import { Panel } from './components/Panel'
 import { DaySlider } from './components/DaySlider'
 import { Brand } from './components/Brand'
 import { Legend } from './components/Legend'
+import type { Snap } from './components/useSheetDrag'
 import type { MapMode } from './map/gtaStyle'
 import {
   hasPhotos,
@@ -40,7 +41,8 @@ export function App() {
   }
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [hoverId, setHoverId] = useState<string | null>(null)
-  const [expanded, setExpanded] = useState(false)
+  const [snap, setSnap] = useState<Snap>('peek')
+  const expanded = snap !== 'peek'
   const [day, setDay] = useState(latestDay)
   const [fitTick, setFitTick] = useState(0)
   const today = useMemo(() => miamiTodayISO(), [])
@@ -64,7 +66,7 @@ export function App() {
       current !== 'all' && !matchesFilter(current, location.category) ? 'all' : current,
     )
     setSelectedId(id)
-    setExpanded(true)
+    setSnap((current) => (current === 'peek' ? 'half' : current))
   }, [])
 
   const chooseFilter = useCallback((nextFilter: FilterId) => {
@@ -98,11 +100,12 @@ export function App() {
     setLegendOpen(false)
     setSelectedId(null)
     setHoverId(null)
-    setExpanded(false)
+    setSnap('peek')
     setFitTick((tick) => tick + 1)
   }, [])
 
   const clearSelection = useCallback(() => setSelectedId(null), [])
+
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -176,13 +179,13 @@ export function App() {
         selected={selected}
         today={today}
         next={next}
-        expanded={expanded}
+        snap={snap}
+        onSnap={setSnap}
         photoMode={photoMode}
         onFilter={chooseFilter}
         onSelect={selectLocation}
         onHover={setHoverId}
         onClose={clearSelection}
-        onToggleExpanded={() => setExpanded((open) => !open)}
       />
     </div>
   )

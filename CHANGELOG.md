@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.9.0 — 2026-12-08
+Phone smoothness. Measured in headless Chrome with a 390×844 phone viewport, 4× CPU slowdown, fast-4G network and software WebGL (so a real phone's GPU should do better); same scripted gestures before and after.
+- Photo blips and strips no longer download the full 1600px photos. Small copies (160px for blips, 480px for strips) live in `public/photos/thumbs/`; `scripts/make_thumbs.py` makes them and the data check requires them. First load went from 5.2 MB to 1.9 MB (photos 3.4 MB → 76 KB) and the map tiles finished in ~15 s instead of ~31 s, because the photos were starving the tile requests.
+- One-finger pan: the vector map is no longer redrawn on every touchmove. The drawn canvas slides with the map and is only redrawn when the view nears the edge of a wider drawn margin (and when the gesture ends). Phones also render at a pixel ratio of at most 1.5. Pan went from ~37 to ~56 frames per second, with script time per pan down from 344 ms to 76 ms.
+- Pinch zoom: the vector map redraws about every 90 ms during a pinch and the last drawn canvas is scaled in between so it stays under the pins (~34 → ~44 fps zooming in, ~31 → ~39 zooming out).
+- Bottom sheet: drag the handle for three stops (peek, half, full) with fling and snap; tap still toggles. It moves with a transform, so dragging or opening it causes no layout work (was ~32 ms of layout and 18 fps on open, now none and ~52 fps), and it no longer re-fits or moves the map. The list scrolls inside the sheet without dragging it, and the map above stays pannable at half height.
+- Blur-behind removed from the panel and map buttons (it re-blurred over the moving map every frame); off-screen list rows skip layout and paint; page overscroll bounce and double-tap delay are off.
+- Tap targets on phones are now at least 44px (zoom, All stops, My photos, Legend, sheet handle, legend rows), re-spaced down the right edge.
+- My photos is still the default, the palette and look are unchanged, and no pins or coordinates were touched.
+
 ## v2.8.1 — 2026-12-07
 - List panel footer removed (mobile and desktop): the "Marketing and parody prototypes…" line, the duplicate "Marketing + parody IRL prototypes only…" paragraph and the "v2.8.0 · Dates use Miami time · Map: OpenFreeMap © OpenMapTiles, OpenStreetMap" line are gone from the bottom of the list. No copy of that text is left in the panel.
 - Map credit: the required OpenFreeMap / © OpenMapTiles / © OpenStreetMap credit is now a small ⓘ button in a map corner, collapsed by default. Tap it to read the credit; tap again, tap elsewhere or press Esc to close it. On mobile it sits bottom-left just above the collapsed list sheet (hidden while the sheet is open); on desktop it sits in the bottom-right corner below the day slider.

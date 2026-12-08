@@ -62,6 +62,15 @@ for (const loc of locations) {
     photoCount += 1
     if (!/^\/photos\/[a-z0-9-]+\.(webp|jpg)$/.test(photo.src ?? '')) fail(`bad photo src on ${loc.id}: ${photo.src}`)
     else if (!existsSync(new URL(`../public${photo.src}`, import.meta.url))) fail(`photo file missing: ${photo.src}`)
+    for (const size of [160, 480]) {
+      if (!existsSync(new URL(`../public${photo.src.replace('/photos/', `/photos/thumbs/${size}/`)}`, import.meta.url))) {
+        fail(`thumbnail ${size} missing for ${photo.src} (run: python3 scripts/make_thumbs.py)`)
+      }
+    }
+    if (existsSync(new URL(`../public${photo.src}`, import.meta.url))) {
+      const head = readFileSync(new URL(`../public${photo.src}`, import.meta.url))
+      if (head.includes('EXIF') || head.includes('XMP ')) fail(`photo carries metadata: ${photo.src}`)
+    }
     if (!ISO.test(photo.takenOn ?? '')) fail(`bad photo date on ${loc.id}`)
     if (!photo.caption) fail(`photo caption missing on ${loc.id}`)
     if (!(photo.width > 0 && photo.height > 0)) fail(`photo size missing on ${loc.id}`)
@@ -102,7 +111,7 @@ for (const category of CATEGORIES) {
 if (!read('../src/components/Legend.tsx').includes('aria-pressed')) fail('Legend filter missing')
 
 const photosPins = locations.filter((loc) => Array.isArray(loc.photos) && loc.photos.length > 0)
-if (photosPins.length !== 17) fail(`expected 17 pins with photos, found ${photosPins.length}`)
+if (photosPins.length < 17) fail(`expected at least 17 pins with photos, found ${photosPins.length}`)
 
 // Photo mode must never move existing pins.
 const frozen = {
