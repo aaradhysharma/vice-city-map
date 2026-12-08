@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.9.4 — 2026-12-08
+- Mana Wynwood (pin `gta-vi-festival-mana`, GTA VI: The Festival): two more of Aadi's late-night festival shots, both frame grabs from his Nov 22, about 2:08am video of the main stage (geotag about 550 m from the pin; the pin was not moved). Added after the three existing photos, in this order: the main stage screen reading "Thank You Miami" between the Rockstar R side screens (the bottom of the frame with the crowd was cropped off), and the illuminated VI palm-logo signs above the stage rig (no people). Resized to 1600px WebP (quality 80) with 160px and 480px thumbnails, all metadata stripped, original not committed. No pins added, removed or moved.
+
 ## v2.9.3 — 2026-12-08
 - Hotel Y (pin `w-south-beach`): Aadi's 4:10pm Nov 26 shot of the martini-glass and pink hibiscus Hotel Y wrap on the tower is now the pin's first, lead photo. It is the photo shown in the pin's blip. The 4:06pm tower shot and the beach hut photo stay on the pin, in that order after it. Resized to 1600px WebP (quality 80) with 160px and 480px thumbnails, all metadata stripped, original not committed. No pins added, removed or moved.
 

@@ -1,5 +1,5 @@
 {
-  "version": "2.9.3",
+  "version": "2.9.4",
   "updated": "2026-12-07",
   "theme": "bright-vice",
   "disclaimer": "Marketing + parody IRL prototypes only — no game story spoilers. Matches are fan/press-reported, not Rockstar-official unless noted.",
@@ -1047,6 +1047,20 @@
           "caption": "Vice City signature cocktails menu at a festival bar — Aadi's photo",
           "width": 1055,
           "height": 1600
+        },
+        {
+          "src": "/photos/gta-vi-festival-mana-4.webp",
+          "takenOn": "2026-11-22",
+          "caption": "Festival main stage screen reading “Thank You Miami” with Rockstar R side screens — Aadi's video",
+          "width": 1600,
+          "height": 756
+        },
+        {
+          "src": "/photos/gta-vi-festival-mana-5.webp",
+          "takenOn": "2026-11-22",
+          "caption": "Illuminated VI palm-logo signs above the festival main stage — Aadi's video",
+          "width": 1600,
+          "height": 900
         }
       ]
     },
