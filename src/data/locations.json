@@ -1,5 +1,5 @@
 {
-  "version": "2.9.1",
+  "version": "2.9.2",
   "updated": "2026-12-07",
   "theme": "bright-vice",
   "disclaimer": "Marketing + parody IRL prototypes only — no game story spoilers. Matches are fan/press-reported, not Rockstar-official unless noted.",
@@ -313,7 +313,23 @@
           "title": "Hotel Y facade work window opens (Nov 1–3, per permit filing)"
         }
       ],
-      "addedOn": "2026-10-26"
+      "addedOn": "2026-10-26",
+      "photos": [
+        {
+          "src": "/photos/w-south-beach-1.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Beach hut with the pink VI palm logo, chairs and umbrellas on the sand — Aadi's photo",
+          "width": 1600,
+          "height": 1379
+        },
+        {
+          "src": "/photos/w-south-beach-2.webp",
+          "takenOn": "2026-11-26",
+          "caption": "Giant Hotel Y wrap on the tower: martini glass and 'Why stay anywhere else?' — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        }
+      ]
     },
     {
       "id": "fleeca-field",
@@ -849,6 +865,13 @@
           "caption": "Vice City sign over the airport terminal roadway — Aadi's photo",
           "width": 1600,
           "height": 1237
+        },
+        {
+          "src": "/photos/mia-central-garden-2.webp",
+          "takenOn": "2026-12-06",
+          "caption": "Large GTA VI billboard on a building by the airport terminal, seen through the windshield at night — Aadi's photo",
+          "width": 1200,
+          "height": 1600
         }
       ]
     },
