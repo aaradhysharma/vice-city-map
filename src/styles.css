@@ -971,13 +971,6 @@ h1 {
   line-height: 1.35;
 }
 
-.lightbox-card time {
-  flex: none;
-  color: var(--pink);
-  font-size: 12px;
-  font-weight: 700;
-}
-
 .lightbox-close,
 .lightbox-nav {
   position: absolute;
@@ -2510,21 +2503,6 @@ body.has-overlay {
   object-fit: cover;
 }
 
-.ap-date {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  padding: 2px 8px;
-  border-radius: 3px;
-  background: var(--pink);
-  color: #1c1d2b;
-  font-family: var(--game);
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
 .ap-cap {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -2618,14 +2596,6 @@ body.has-overlay {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.ap-where time {
-  padding: 1px 8px;
-  border-radius: 3px;
-  background: var(--pink);
-  color: #1c1d2b;
-  font-weight: 700;
 }
 
 .ap-where span {

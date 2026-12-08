@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { allPhotos, formatShortDay, thumbSrc, type GalleryPhoto } from '../data/model'
+import { allPhotos, thumbSrc, type GalleryPhoto } from '../data/model'
 
 const GRID_SVG =
   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><circle cx="17" cy="17" r="4"/></svg>'
@@ -101,7 +101,7 @@ export function AllPhotosGallery({
                 <button
                   type="button"
                   className="ap-card"
-                  aria-label={`Open photo: ${photo.caption}, ${formatShortDay(photo.takenOn)}`}
+                  aria-label={`Open photo: ${photo.caption}`}
                   onClick={(event) => openViewer(index, event.currentTarget)}
                 >
                   <span className="ap-img">
@@ -114,7 +114,6 @@ export function AllPhotosGallery({
                       decoding="async"
                     />
                   </span>
-                  <span className="ap-date">{formatShortDay(photo.takenOn)}</span>
                   <span className="ap-cap">{photo.caption.replace(/ — Aadi's photo$/, '')}</span>
                 </button>
               </li>
@@ -201,7 +200,6 @@ function Viewer({
       </div>
       <div className="ap-info">
         <p className="ap-where">
-          <time dateTime={current.takenOn}>{formatShortDay(current.takenOn)}</time>
           <span>{current.place}</span>
         </p>
         <p className="ap-caption">{current.caption.replace(/ — Aadi's photo$/, '')}</p>

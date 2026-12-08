@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.9.5 — 2026-12-08
+- Photo-taken dates removed everywhere: the date under the enlarged photo in a pin card's photo viewer, the pink date badge on each tile in the All photos grid (and its screen-reader label), and the date chip next to the place name in the All photos viewer. Their styles were removed too.
+- The `takenOn` field was dropped from all 38 photos in the public data. check-data now fails if a photo carries `takenOn`.
+- All photos order: it used to be newest-first by taken date. It now follows a fixed order list in `src/data/model.ts` that matches the v2.9.4 order, so the gallery looks the same. Photos added later go at the end, in pin and photo order.
+- The pins' own event, ad and "spotted" dates (info cards, day slider, calendar) are unchanged. No pins added, removed or moved.
+
 ## v2.9.4 — 2026-12-08
 - Mana Wynwood (pin `gta-vi-festival-mana`, GTA VI: The Festival): two more of Aadi's late-night festival shots, both frame grabs from his Nov 22, about 2:08am video of the main stage (geotag about 550 m from the pin; the pin was not moved). Added after the three existing photos, in this order: the main stage screen reading "Thank You Miami" between the Rockstar R side screens (the bottom of the frame with the crowd was cropped off), and the illuminated VI palm-logo signs above the stage rig (no people). Resized to 1600px WebP (quality 80) with 160px and 480px thumbnails, all metadata stripped, original not committed. No pins added, removed or moved.
 

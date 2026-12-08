@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Photo } from '../data/model'
-import { formatShortDay, thumbSrc } from '../data/model'
+import { thumbSrc } from '../data/model'
 
 export function PhotoGallery({ photos, name }: { photos: Photo[]; name: string }) {
   const [open, setOpen] = useState<number | null>(null)
@@ -72,7 +72,6 @@ export function PhotoGallery({ photos, name }: { photos: Photo[]; name: string }
             <img src={current.src} alt={current.caption} />
             <figcaption>
               <span>{current.caption}</span>
-              <time dateTime={current.takenOn}>{formatShortDay(current.takenOn)}</time>
             </figcaption>
           </figure>
           <button type="button" className="lightbox-close" aria-label="Close photo" autoFocus onClick={close}>

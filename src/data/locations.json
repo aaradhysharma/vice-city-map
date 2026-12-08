@@ -1,5 +1,5 @@
 {
-  "version": "2.9.4",
+  "version": "2.9.5",
   "updated": "2026-12-07",
   "theme": "bright-vice",
   "disclaimer": "Marketing + parody IRL prototypes only — no game story spoilers. Matches are fan/press-reported, not Rockstar-official unless noted.",
@@ -33,21 +33,18 @@
       "photos": [
         {
           "src": "/photos/kaseya-center-1.webp",
-          "takenOn": "2026-10-24",
           "caption": "Welcome to Vice City sign under the arena's neon — Aadi's photo",
           "width": 1600,
           "height": 1200
         },
         {
           "src": "/photos/kaseya-center-2.webp",
-          "takenOn": "2026-11-26",
           "caption": "Arena facade after dark with the Vice City sign — Aadi's photo",
           "width": 1200,
           "height": 1600
         },
         {
           "src": "/photos/kaseya-center-3.webp",
-          "takenOn": "2026-11-26",
           "caption": "Giant VI palm-logo sculpture on the plaza — Aadi's photo",
           "width": 1200,
           "height": 1600
@@ -142,21 +139,18 @@
       "photos": [
         {
           "src": "/photos/nine1nine-1.webp",
-          "takenOn": "2026-11-07",
           "caption": "NINE1NINE Vice City cap — Aadi's photo",
           "width": 1200,
           "height": 1600
         },
         {
           "src": "/photos/nine1nine-2.webp",
-          "takenOn": "2026-11-07",
           "caption": "NINE1NINE logo on dumpster wraps outside — Aadi's photo",
           "width": 1600,
           "height": 1200
         },
         {
           "src": "/photos/nine1nine-3.webp",
-          "takenOn": "2026-12-05",
           "caption": "'Serving Vice City' neon in a nearby window — Aadi's photo",
           "width": 1200,
           "height": 1600
@@ -235,28 +229,24 @@
       "photos": [
         {
           "src": "/photos/shoreline-wheel-1.webp",
-          "takenOn": "2026-10-31",
           "caption": "Welcome to Vice City base under the display jet ski — Aadi's photo",
           "width": 1600,
           "height": 1200
         },
         {
           "src": "/photos/shoreline-wheel-2.webp",
-          "takenOn": "2026-10-31",
           "caption": "Vice City jet ski on display near Bayside — Aadi's photo",
           "width": 1200,
           "height": 1600
         },
         {
           "src": "/photos/shoreline-wheel-3.webp",
-          "takenOn": "2026-10-31",
           "caption": "Jet ski close-up, pink and navy livery — Aadi's photo",
           "width": 1600,
           "height": 1200
         },
         {
           "src": "/photos/shoreline-wheel-4.webp",
-          "takenOn": "2026-10-31",
           "caption": "Car with a big Vice City decal near Bayside — Aadi's photo",
           "width": 1200,
           "height": 1600
@@ -317,21 +307,18 @@
       "photos": [
         {
           "src": "/photos/w-south-beach-3.webp",
-          "takenOn": "2026-11-26",
           "caption": "Angled view of the Hotel Y wrap on the tower, martini glass and pink hibiscus — Aadi's photo",
           "width": 1200,
           "height": 1600
         },
         {
           "src": "/photos/w-south-beach-2.webp",
-          "takenOn": "2026-11-26",
           "caption": "Giant Hotel Y wrap on the tower: martini glass and 'Why stay anywhere else?' — Aadi's photo",
           "width": 1200,
           "height": 1600
         },
         {
           "src": "/photos/w-south-beach-1.webp",
-          "takenOn": "2026-11-26",
           "caption": "Beach hut with the pink VI palm logo, chairs and umbrellas on the sand — Aadi's photo",
           "width": 1600,
           "height": 1379
@@ -513,7 +500,6 @@
       "photos": [
         {
           "src": "/photos/pompano-blimp-base-1.webp",
-          "takenOn": "2026-10-30",
           "caption": "Vice City lettering on the airship hangar, seen through the fence — Aadi's photo",
           "width": 1600,
           "height": 1200
@@ -594,14 +580,12 @@
       "photos": [
         {
           "src": "/photos/vice-beach-sign-1.webp",
-          "takenOn": "2026-11-26",
           "caption": "Pink Vice BEACH letters in Lummus Park — Aadi's photo",
           "width": 1600,
           "height": 1200
         },
         {
           "src": "/photos/vice-beach-sign-2.webp",
-          "takenOn": "2026-11-26",
           "caption": "Vice BEACH letters from the other side — Aadi's photo",
           "width": 1600,
           "height": 1200
@@ -631,7 +615,6 @@
       "photos": [
         {
           "src": "/photos/muscle-beach-1.webp",
-          "takenOn": "2026-11-26",
           "caption": "Vice BEACH container wrap on the sand — Aadi's photo",
           "width": 1600,
           "height": 1200
@@ -688,7 +671,6 @@
       "photos": [
         {
           "src": "/photos/panther-coffee-wynwood-1.webp",
-          "takenOn": "2026-11-21",
           "caption": "Pink Vice City neon in the Panther Coffee window — Aadi's photo",
           "width": 1600,
           "height": 1200
@@ -868,14 +850,12 @@
       "photos": [
         {
           "src": "/photos/mia-central-garden-1.webp",
-          "takenOn": "2026-12-06",
           "caption": "Vice City sign over the airport terminal roadway — Aadi's photo",
           "width": 1600,
           "height": 1237
         },
         {
           "src": "/photos/mia-central-garden-2.webp",
-          "takenOn": "2026-12-06",
           "caption": "Large GTA VI billboard on a building by the airport terminal, seen through the windshield at night — Aadi's photo",
           "width": 1200,
           "height": 1600
@@ -935,21 +915,18 @@
       "photos": [
         {
           "src": "/photos/kaseya-lot-billboards-1.webp",
-          "takenOn": "2026-10-24",
           "caption": "Welcome to Vice City billboard — Aadi's photo",
           "width": 1600,
           "height": 1200
         },
         {
           "src": "/photos/kaseya-lot-billboards-2.webp",
-          "takenOn": "2026-10-24",
           "caption": "Macca & Friends billboard — Aadi's photo",
           "width": 1600,
           "height": 1200
         },
         {
           "src": "/photos/kaseya-lot-billboards-3.webp",
-          "takenOn": "2026-10-24",
           "caption": "Macca & Friends billboard from the lot side — Aadi's photo",
           "width": 1600,
           "height": 1200
@@ -1029,35 +1006,30 @@
       "photos": [
         {
           "src": "/photos/gta-vi-festival-mana-1.webp",
-          "takenOn": "2026-11-21",
           "caption": "The Flowery x Vice City mural at the festival grounds — Aadi's photo",
           "width": 1600,
           "height": 1506
         },
         {
           "src": "/photos/gta-vi-festival-mana-2.webp",
-          "takenOn": "2026-11-22",
           "caption": "Festival entrance canopy with the VI logo — Aadi's photo",
           "width": 1200,
           "height": 1600
         },
         {
           "src": "/photos/gta-vi-festival-mana-3.webp",
-          "takenOn": "2026-11-21",
           "caption": "Vice City signature cocktails menu at a festival bar — Aadi's photo",
           "width": 1055,
           "height": 1600
         },
         {
           "src": "/photos/gta-vi-festival-mana-4.webp",
-          "takenOn": "2026-11-22",
           "caption": "Festival main stage screen reading “Thank You Miami” with Rockstar R side screens — Aadi's video",
           "width": 1600,
           "height": 756
         },
         {
           "src": "/photos/gta-vi-festival-mana-5.webp",
-          "takenOn": "2026-11-22",
           "caption": "Illuminated VI palm-logo signs above the festival main stage — Aadi's video",
           "width": 1600,
           "height": 900
@@ -1156,7 +1128,6 @@
       "photos": [
         {
           "src": "/photos/manatees-led-screen-1.webp",
-          "takenOn": "2026-10-24",
           "caption": "Manatees Vice City LED screen at night — Aadi's photo",
           "width": 1200,
           "height": 1600
@@ -1182,7 +1153,6 @@
       "photos": [
         {
           "src": "/photos/brickell-vi-mural-1.webp",
-          "takenOn": "2026-10-31",
           "caption": "VI palm logo painted on a fenced wall — Aadi's photo",
           "width": 1200,
           "height": 1600
@@ -1209,14 +1179,12 @@
       "photos": [
         {
           "src": "/photos/downtown-vice-city-storefront-1.webp",
-          "takenOn": "2026-10-31",
           "caption": "Vice City script sign over the door — Aadi's photo",
           "width": 1600,
           "height": 1200
         },
         {
           "src": "/photos/downtown-vice-city-storefront-2.webp",
-          "takenOn": "2026-10-31",
           "caption": "Side wall with the VI palm-logo panel — Aadi's photo",
           "width": 1600,
           "height": 1200
@@ -1242,7 +1210,6 @@
       "photos": [
         {
           "src": "/photos/vice-city-neon-bar-1.webp",
-          "takenOn": "2026-11-22",
           "caption": "Vice City neon over the bar — Aadi's photo",
           "width": 1538,
           "height": 1600
@@ -1269,14 +1236,12 @@
       "photos": [
         {
           "src": "/photos/south-pointe-beach-setup-1.webp",
-          "takenOn": "2026-11-26",
           "caption": "Pink and blue lifeguard stand with the VI logo — Aadi's photo",
           "width": 1200,
           "height": 1600
         },
         {
           "src": "/photos/south-pointe-beach-setup-2.webp",
-          "takenOn": "2026-11-26",
           "caption": "Vice City deck chairs on the sand — Aadi's photo",
           "width": 1600,
           "height": 1200
@@ -1303,14 +1268,12 @@
       "photos": [
         {
           "src": "/photos/ocean-drive-pink-cadillac-1.webp",
-          "takenOn": "2026-11-26",
           "caption": "Pink-striped classic convertible at the curb — Aadi's photo",
           "width": 1200,
           "height": 1600
         },
         {
           "src": "/photos/ocean-drive-pink-cadillac-2.webp",
-          "takenOn": "2026-11-26",
           "caption": "The car parked on Ocean Dr near the Colony Hotel — Aadi's photo",
           "width": 1600,
           "height": 1200
@@ -1336,7 +1299,6 @@
       "photos": [
         {
           "src": "/photos/collins-vice-city-facade-1.webp",
-          "takenOn": "2026-12-05",
           "caption": "Building face lit purple with a Welcome to Vice City sign — Aadi's photo",
           "width": 1200,
           "height": 1600

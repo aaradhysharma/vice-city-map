@@ -1,6 +1,6 @@
 import raw from './locations.json'
 
-export const APP_VERSION = '2.9.4'
+export const APP_VERSION = '2.9.5'
 
 export type Category =
   | 'arena'
@@ -24,7 +24,6 @@ export interface MapEvent {
 
 export interface Photo {
   src: string
-  takenOn: string
   caption: string
   width: number
   height: number
@@ -200,7 +199,30 @@ export interface GalleryPhoto extends Photo {
   realPlace: string
 }
 
-/** Every photo on the map, newest first (stable within a day). */
+/**
+ * All photos gallery order. Photo-taken dates are not published, so the gallery keeps the order it had
+ * before they were removed (the old newest-first-by-taken-date order, v2.9.4). Photos not listed here
+ * (added later) follow at the end, in pin and photo order.
+ */
+const GALLERY_ORDER = [
+  'mia-central-garden-1.webp', 'mia-central-garden-2.webp', 'nine1nine-3.webp', 'collins-vice-city-facade-1.webp',
+  'kaseya-center-2.webp', 'kaseya-center-3.webp', 'w-south-beach-3.webp', 'w-south-beach-2.webp', 'w-south-beach-1.webp',
+  'vice-beach-sign-1.webp', 'vice-beach-sign-2.webp', 'muscle-beach-1.webp', 'south-pointe-beach-setup-1.webp',
+  'south-pointe-beach-setup-2.webp', 'ocean-drive-pink-cadillac-1.webp', 'ocean-drive-pink-cadillac-2.webp',
+  'gta-vi-festival-mana-2.webp', 'gta-vi-festival-mana-4.webp', 'gta-vi-festival-mana-5.webp', 'vice-city-neon-bar-1.webp',
+  'panther-coffee-wynwood-1.webp', 'gta-vi-festival-mana-1.webp', 'gta-vi-festival-mana-3.webp', 'nine1nine-1.webp',
+  'nine1nine-2.webp', 'shoreline-wheel-1.webp', 'shoreline-wheel-2.webp', 'shoreline-wheel-3.webp', 'shoreline-wheel-4.webp',
+  'brickell-vi-mural-1.webp', 'downtown-vice-city-storefront-1.webp', 'downtown-vice-city-storefront-2.webp',
+  'pompano-blimp-base-1.webp', 'kaseya-center-1.webp', 'kaseya-lot-billboards-1.webp', 'kaseya-lot-billboards-2.webp',
+  'kaseya-lot-billboards-3.webp', 'manatees-led-screen-1.webp',
+]
+
+function galleryRank(src: string): number {
+  const i = GALLERY_ORDER.indexOf(src.split('/').pop() ?? '')
+  return i === -1 ? GALLERY_ORDER.length : i
+}
+
+/** Every photo on the map, in the fixed gallery order above. */
 export const allPhotos: GalleryPhoto[] = locations
   .flatMap((location) =>
     (location.photos ?? []).map((photo) => ({
@@ -210,7 +232,7 @@ export const allPhotos: GalleryPhoto[] = locations
       realPlace: location.realName,
     })),
   )
-  .sort((a, b) => (a.takenOn < b.takenOn ? 1 : a.takenOn > b.takenOn ? -1 : 0))
+  .sort((a, b) => galleryRank(a.src) - galleryRank(b.src))
 
 export type StatusTone = 'live' | 'soon' | 'past' | 'spotted'
 

@@ -71,7 +71,7 @@ for (const loc of locations) {
       const head = readFileSync(new URL(`../public${photo.src}`, import.meta.url))
       if (head.includes('EXIF') || head.includes('XMP ')) fail(`photo carries metadata: ${photo.src}`)
     }
-    if (!ISO.test(photo.takenOn ?? '')) fail(`bad photo date on ${loc.id}`)
+    if ('takenOn' in photo) fail(`photo-taken date must not be published (v2.9.5): ${photo.src}`)
     if (!photo.caption) fail(`photo caption missing on ${loc.id}`)
     if (!(photo.width > 0 && photo.height > 0)) fail(`photo size missing on ${loc.id}`)
     // GPS / coordinates must never ride along in public copy.
