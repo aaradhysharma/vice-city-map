@@ -1,6 +1,6 @@
 {
-  "version": "2.9.6",
-  "updated": "2026-12-07",
+  "version": "2.10.0",
+  "updated": "2026-12-08",
   "theme": "bright-vice",
   "disclaimer": "Marketing + parody IRL prototypes only — no game story spoilers. Matches are fan/press-reported, not Rockstar-official unless noted.",
   "locations": [
@@ -295,7 +295,8 @@
       "whats_here": [
         "Closed W South Beach getting a Hotel Y facade banner (Collins Ave lane closure requested Nov 1–3)",
         "Rooftop W swapped to a Y, planned live Nov 1 through Dec 31",
-        "Beachfront umbrellas & cabanas rebranded toward Hotel Y"
+        "Beachfront umbrellas & cabanas rebranded toward Hotel Y",
+        "Beach umbrellas & cabanas gone by Dec 5 (Art Basel cover period Nov 29–Dec 6); may return through Dec 31"
       ],
       "events": [
         {
@@ -458,7 +459,8 @@
       "address": "Miami Beach / South Beach",
       "whats_here": [
         "Vice City chairs & umbrellas",
-        "NINE1NINE plane banners (E11EVEN energy)"
+        "NINE1NINE plane banners (E11EVEN energy)",
+        "Vice City umbrellas & cabanas gone by Dec 5 (Art Basel cover period Nov 29–Dec 6); may return through Dec 31"
       ],
       "events": [],
       "addedOn": "2026-10-26"
@@ -563,7 +565,8 @@
       "whats_here": [
         "Giant pink ~34 ft steel Vice BEACH letters on the Lummus Park lawn at 1130 Ocean Dr / 11th St",
         "Finished morning of Nov 4 (three days after planned Nov 1 go-live)",
-        "Covered or moved for Art Week Nov 29–Dec 6; comes down by Jan 15, 2027",
+        "Covered for Art Basel Nov 29–Dec 6 under the city agreement (wrapped by the evening of Dec 1); may return through Dec 31",
+        "Removal set for Jan 1–15, 2027 per city filings; no photo yet of the sign uncovered after Dec 6",
         "Sources: Miami GTA Tours; @MookBot via @gtasix_ / @GTAVI_Countdown"
       ],
       "events": [
@@ -603,7 +606,8 @@
       "address": "873 Ocean Dr (near 9th St), Miami Beach",
       "whats_here": [
         "Workout gear getting pink epoxy + Vice Beach decals (night work from Oct 26)",
-        "Lummus Park lifeguard stands repainted pink & blue (VI decal not yet confirmed)"
+        "Lummus Park lifeguard stands repainted pink & blue (VI decal not yet confirmed)",
+        "Vice Beach container wrap gone by Dec 5 (Art Basel cover period Nov 29–Dec 6); may return through Dec 31"
       ],
       "events": [
         {
@@ -632,7 +636,8 @@
       "address": "689 Lincoln Rd, Miami Beach",
       "whats_here": [
         "10 ft VI sculpture approved in the Miami Beach deal",
-        "Needs a Lincoln Road BID permit; not confirmed installed"
+        "Needs a Lincoln Road BID permit; not confirmed installed",
+        "Approved Miami Beach GTA VI pieces were covered/removed for Art Basel Nov 29–Dec 6 and may return through Dec 31; this sculpture was never confirmed installed"
       ],
       "events": [],
       "addedOn": "2026-10-26"
@@ -1229,7 +1234,8 @@
         "Pink and blue lifeguard stand with the VI palm logo",
         "Coral and navy 'Vice City' deck chairs set out on the sand",
         "Photographed Nov 26 in the afternoon",
-        "Fan photos by Aadi"
+        "Fan photos by Aadi",
+        "Vice City beach setups were gone by Dec 5 for Art Basel (cover period Nov 29–Dec 6); may return through Dec 31"
       ],
       "events": [],
       "addedOn": "2026-11-26",
@@ -1304,6 +1310,51 @@
           "height": 1600
         }
       ]
+    },
+    {
+      "id": "grand-theft-basel-portal",
+      "name": "Grand Theft Basel portal",
+      "realName": "ALUR gallery (rear), Wynwood",
+      "parodyOf": "Art Basel → Grand Theft Basel (fan-made)",
+      "category": "art",
+      "lat": 25.80035,
+      "lng": -80.19471,
+      "address": "2425 N Miami Ave, Miami",
+      "whats_here": [
+        "Fan-made walk-through photo portal: a glowing pink and blue neon ring, with a GTA-style photo and wanted stars handed back to visitors",
+        "Built by Jesse Wellens' team; opened 6pm Tue Dec 1 behind ALUR gallery, same building as a purple VICE CITY wall",
+        "Not affiliated with Rockstar; status after Art Week unknown",
+        "Source: Miami GTA Tours"
+      ],
+      "events": [
+        {
+          "date": "2026-12-01",
+          "title": "Grand Theft Basel portal opens, 6pm"
+        }
+      ],
+      "addedOn": "2026-12-08"
+    },
+    {
+      "id": "vibes-305-car-show",
+      "name": "VIBES 305 Vice City car show",
+      "realName": "Wynwood Marketplace",
+      "parodyOf": null,
+      "category": "event",
+      "lat": 25.79928,
+      "lng": -80.19912,
+      "address": "2250 NW 2nd Ave, Miami",
+      "whats_here": [
+        "VIBES 305 party with a GTA VI car show and GTA VI-themed activations (as billed by the organizer)",
+        "One night only, Fri Dec 4 — ended Dec 4",
+        "Source: Miami GTA Tours"
+      ],
+      "events": [
+        {
+          "date": "2026-12-04",
+          "title": "VIBES 305 GTA VI car show (ended Dec 4)"
+        }
+      ],
+      "addedOn": "2026-12-08"
     }
   ],
   "blimp_schedule": [

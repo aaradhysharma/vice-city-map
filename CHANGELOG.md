@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.10.0 — 2026-12-08
+After Art Basel (source: Miami GTA Tours recap, Dec 7). 57 → 59 stops; no pins or photos removed, no pins moved.
+- New pin `grand-theft-basel-portal` (Grand Theft Basel portal, ALUR gallery rear, 2425 N Miami Ave, Wynwood): fan-made neon-ring photo portal by Jesse Wellens' team that hands back a GTA-style photo with wanted stars. Opened 6pm Dec 1, same building as a purple VICE CITY wall. Not affiliated with Rockstar; status after Art Week unknown.
+- New pin `vibes-305-car-show` (VIBES 305 Vice City car show, Wynwood Marketplace, 2250 NW 2nd Ave): VIBES 305 party with a GTA VI car show, Fri Dec 4. Marked ended Dec 4.
+- Art Basel status notes (Miami Beach covered its approved GTA VI pieces Nov 29–Dec 6 under the city agreement; they may return through Dec 31):
+  - `vice-beach-sign`: covered by the evening of Dec 1; removal set for Jan 1–15, 2027; no photo yet of it uncovered.
+  - `muscle-beach`: Vice Beach container wrap gone by Dec 5.
+  - `w-south-beach`, `miami-beach`, `south-pointe-beach-setup`: Vice City umbrellas, cabanas and beach setups gone by Dec 5.
+  - `lincoln-road-vi`: Art Basel cover period noted; the sculpture was never confirmed installed.
+- Skipped: DENIAL's WAS TED dumpsters in Wynwood. No public source gave an exact spot, so no pin was added.
+
 ## v2.9.6 — 2026-12-08
 - Visitor stats: added Vercel Web Analytics with the `@vercel/analytics` package (v2.0.1). `<Analytics />` from `@vercel/analytics/react` is rendered once next to `<App />` in `src/main.tsx`. It adds a small script that loads deferred from `/_vercel/insights/script.js` after the page, so it does not block the map or touch gestures. No map, pin, photo or UI changes.
 - Web Analytics only counts visits in aggregate (page views, visitors, country, device, referrer). It does not identify people by name. It starts collecting once Web Analytics is turned on for the project in Vercel.
