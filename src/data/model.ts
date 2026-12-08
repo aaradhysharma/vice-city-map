@@ -1,6 +1,6 @@
 import raw from './locations.json'
 
-export const APP_VERSION = '2.9.0'
+export const APP_VERSION = '2.9.1'
 
 export type Category =
   | 'arena'
@@ -193,6 +193,24 @@ export function formatShortDay(iso: string): string {
     new Date(Date.UTC(year, month - 1, day, 12)),
   )
 }
+
+export interface GalleryPhoto extends Photo {
+  locationId: string
+  place: string
+  realPlace: string
+}
+
+/** Every photo on the map, newest first (stable within a day). */
+export const allPhotos: GalleryPhoto[] = locations
+  .flatMap((location) =>
+    (location.photos ?? []).map((photo) => ({
+      ...photo,
+      locationId: location.id,
+      place: location.name,
+      realPlace: location.realName,
+    })),
+  )
+  .sort((a, b) => (a.takenOn < b.takenOn ? 1 : a.takenOn > b.takenOn ? -1 : 0))
 
 export type StatusTone = 'live' | 'soon' | 'past' | 'spotted'
 

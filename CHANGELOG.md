@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.9.1 — 2026-12-08
+- All photos: a pink ALL PHOTOS button (with the photo count) sits in the top bar next to the logo (top-left under the day slider on phones). It opens a full-screen grid of all 32 of Aadi's photos, newest first, each with its date and caption. Tap a photo for a big viewer: swipe left and right (native scroll-snap, so it is smooth on phones), arrow keys and buttons on desktop, a counter, and a SHOW ON MAP button that closes the gallery and flies to that photo's pin with its info card open (it also resets the day slider so the pin is visible). The phone Back button steps viewer → grid → map instead of leaving the site.
+- Grid and viewer use the small thumbnails from v2.9.0 and load the full photo only for the one on screen and its neighbours.
+- No pins, coordinates or photos were changed.
+
 ## v2.9.0 — 2026-12-08
 Phone smoothness. Measured in headless Chrome with a 390×844 phone viewport, 4× CPU slowdown, fast-4G network and software WebGL (so a real phone's GPU should do better); same scripted gestures before and after.
 - Photo blips and strips no longer download the full 1600px photos. Small copies (160px for blips, 480px for strips) live in `public/photos/thumbs/`; `scripts/make_thumbs.py` makes them and the data check requires them. First load went from 5.2 MB to 1.9 MB (photos 3.4 MB → 76 KB) and the map tiles finished in ~15 s instead of ~31 s, because the photos were starving the tile requests.

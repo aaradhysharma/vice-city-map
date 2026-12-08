@@ -5,6 +5,7 @@ import { Panel } from './components/Panel'
 import { DaySlider } from './components/DaySlider'
 import { Brand } from './components/Brand'
 import { Legend } from './components/Legend'
+import { AllPhotosButton, AllPhotosGallery } from './components/AllPhotos'
 import type { Snap } from './components/useSheetDrag'
 import type { MapMode } from './map/gtaStyle'
 import {
@@ -24,6 +25,7 @@ export function App() {
   const [filter, setFilter] = useState<FilterId>('all')
   const [photoMode, setPhotoMode] = useState(true)
   const [legendOpen, setLegendOpen] = useState(false)
+  const [galleryOpen, setGalleryOpen] = useState(false)
   const [mode, setMode] = useState<MapMode>(() => {
     try {
       return localStorage.getItem('vcm.mode') === 'night' ? 'night' : 'day'
@@ -106,6 +108,35 @@ export function App() {
 
   const clearSelection = useCallback(() => setSelectedId(null), [])
 
+  const openGallery = useCallback(() => {
+    window.history.pushState({ vcg: 'grid' }, '')
+    setLegendOpen(false)
+    setGalleryOpen(true)
+  }, [])
+
+  const closeGallery = useCallback(() => {
+    if (window.history.state?.vcg) window.history.back()
+    else setGalleryOpen(false)
+  }, [])
+
+  const showPhotoOnMap = useCallback(
+    (id: string) => {
+      const depth = window.history.state?.vcg === 'viewer' ? 2 : window.history.state?.vcg ? 1 : 0
+      setDay(latestDay)
+      selectLocation(id)
+      setGalleryOpen(false)
+      if (depth) window.history.go(-depth)
+    },
+    [selectLocation],
+  )
+
+  useEffect(() => {
+    const onPop = () => {
+      if (!window.history.state?.vcg) setGalleryOpen(false)
+    }
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -145,6 +176,7 @@ export function App() {
         <div className="vignette" aria-hidden="true" />
         <MapCredit />
         <Brand />
+        <AllPhotosButton onClick={openGallery} />
         <button type="button" className="map-fit" onClick={showAll}>
           All stops
         </button>
@@ -187,6 +219,7 @@ export function App() {
         onHover={setHoverId}
         onClose={clearSelection}
       />
+      {galleryOpen ? <AllPhotosGallery onClose={closeGallery} onShowOnMap={showPhotoOnMap} /> : null}
     </div>
   )
 }

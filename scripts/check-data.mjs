@@ -102,6 +102,7 @@ for (const row of data.blimp_schedule) {
 
 const app = read('../src/App.tsx')
 if (!app.includes('My photos') || !app.includes('photoMode')) fail('Photo mode toggle missing from App')
+if (!app.includes('AllPhotosButton') || !app.includes('AllPhotosGallery')) fail('All photos gallery missing from App')
 const icons = read('../src/map/icons.ts')
 if (!icons.includes('CAMERA_SVG') || !icons.includes('photoSrc')) fail('Photo-mode marker extras missing')
 if (!icons.includes('CATEGORY_GLYPH')) fail('Blip glyphs missing')
