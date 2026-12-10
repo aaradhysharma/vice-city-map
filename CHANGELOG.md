@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.10.1 — 2026-12-10
+South Beach GTA VI ads back after Art Week (source: Joel Franco, [@OfficialJoelF on X, Dec 9](https://x.com/OfficialJoelF/status/2130739627262984208)). Status notes only: still 59 stops; no pins or photos added or removed, no pins moved.
+- `muscle-beach`: Vice Beach container wrap back as of Dec 9 after the Art Basel cover period.
+- `miami-beach`, `w-south-beach`, `south-pointe-beach-setup`: Vice City umbrellas reported back on South Beach Dec 9. Reported for South Beach generally; no single spot confirmed.
+- `vice-beach-sign`: still covered as of Dec 9; removal set for Jan 1–15, 2027.
+- Replaced the v2.10.0 "may return through Dec 31" wording on these cards so they read current.
+
 ## v2.10.0 — 2026-12-08
 After Art Basel (source: Miami GTA Tours recap, Dec 7). 57 → 59 stops; no pins or photos removed, no pins moved.
 - New pin `grand-theft-basel-portal` (Grand Theft Basel portal, ALUR gallery rear, 2425 N Miami Ave, Wynwood): fan-made neon-ring photo portal by Jesse Wellens' team that hands back a GTA-style photo with wanted stars. Opened 6pm Dec 1, same building as a purple VICE CITY wall. Not affiliated with Rockstar; status after Art Week unknown.
