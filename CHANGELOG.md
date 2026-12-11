@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.10.2 — 2026-12-11
+New pin for the Miami Dade College Vice City celebration (sources: [@MDCollege on X, Dec 9](https://x.com/MDCollege/status/2130832761074139508), [@OfficialJoelF on X, Dec 10](https://x.com/OfficialJoelF/status/2131044235667247505)). 59 → 60 stops; no pins or photos removed, no pins moved.
+- New pin `mdc-wolfson-vice-city` (University of Vice City, Miami Dade College Wolfson Campus / MAGIC Center, 300 NE 2nd Ave, downtown): MDC's Vice City celebration on Wed Dec 9, with campus signs covered by "University of Vice City" and "Vice Academy of Culinary Arts" banners, GTA-inspired promo cars, live gaming and streaming, and a Vice City-inspired menu. Marked ended Dec 9; banner status afterward not confirmed.
+
 ## v2.10.1 — 2026-12-10
 South Beach GTA VI ads back after Art Week (source: Joel Franco, [@OfficialJoelF on X, Dec 9](https://x.com/OfficialJoelF/status/2130739627262984208)). Status notes only: still 59 stops; no pins or photos added or removed, no pins moved.
 - `muscle-beach`: Vice Beach container wrap back as of Dec 9 after the Art Basel cover period.

@@ -1,6 +1,6 @@
 {
-  "version": "2.10.1",
-  "updated": "2026-12-10",
+  "version": "2.10.2",
+  "updated": "2026-12-11",
   "theme": "bright-vice",
   "disclaimer": "Marketing + parody IRL prototypes only — no game story spoilers. Matches are fan/press-reported, not Rockstar-official unless noted.",
   "locations": [
@@ -1360,6 +1360,30 @@
         }
       ],
       "addedOn": "2026-12-08"
+    },
+    {
+      "id": "mdc-wolfson-vice-city",
+      "name": "University of Vice City",
+      "realName": "Miami Dade College Wolfson Campus (MAGIC Center)",
+      "parodyOf": "MDC MAGIC Center → University of Vice City",
+      "category": "event",
+      "lat": 25.77843,
+      "lng": -80.19058,
+      "address": "300 NE 2nd Ave, Downtown Miami",
+      "whats_here": [
+        "MDC Vice City celebration at Wolfson Campus, Wed Dec 9, with support from the Miami Downtown Development Authority",
+        "Campus signs covered with banners reading \"University of Vice City\" (MAGIC Center) and \"Vice Academy of Culinary Arts\" (MDC's culinary institute)",
+        "GTA-inspired promo cars on site, live gaming and streaming with Heist House Miami, and a Vice City-inspired menu",
+        "One-day event — ended Dec 9; banner status afterward not confirmed",
+        "Sources: @MDCollege and @OfficialJoelF on X"
+      ],
+      "events": [
+        {
+          "date": "2026-12-09",
+          "title": "MDC Vice City celebration at Wolfson Campus (ended Dec 9)"
+        }
+      ],
+      "addedOn": "2026-12-11"
     }
   ],
   "blimp_schedule": [
