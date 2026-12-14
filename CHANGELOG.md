@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.10.3 — 2026-12-14
+New pin for the Caribbean Club in Key Largo, from Aadi's visit on Sat Dec 12. 60 → 61 stops, 38 → 44 photos, 18 → 19 photo pins; no pins or photos removed, no pins moved.
+- New pin `caribbean-club-key-largo` (Caribbean Club / The Rusty Anchor bar, 104080 Overseas Hwy, MM 104 bayside, Key Largo): waterfront bar Aadi visited Dec 12, with GTA VI-themed VI palm-logo coasters and menu cards, VI-logo drink cups, and a pink neon VI with palm silhouettes inside. Placed at the venue's listed location, which matches the GPS on Aadi's photos.
+- Six of Aadi's photos: the roadside Caribbean Club sign, the waterfront pavilion, the neon VI, the drink menu card, an orange drink with a VI coaster and menu, and the inside stage with the Rusty Anchor banner. Resized to 1600px WebP (quality 80) with 160px and 480px thumbnails, all metadata stripped, originals not committed.
+- Map bounds already reach Key Largo (south edge 24.4), so no map limits changed.
+
 ## v2.10.2 — 2026-12-11
 New pin for the Miami Dade College Vice City celebration (sources: [@MDCollege on X, Dec 9](https://x.com/MDCollege/status/2130832761074139508), [@OfficialJoelF on X, Dec 10](https://x.com/OfficialJoelF/status/2131044235667247505)). 59 → 60 stops; no pins or photos removed, no pins moved.
 - New pin `mdc-wolfson-vice-city` (University of Vice City, Miami Dade College Wolfson Campus / MAGIC Center, 300 NE 2nd Ave, downtown): MDC's Vice City celebration on Wed Dec 9, with campus signs covered by "University of Vice City" and "Vice Academy of Culinary Arts" banners, GTA-inspired promo cars, live gaming and streaming, and a Vice City-inspired menu. Marked ended Dec 9; banner status afterward not confirmed.

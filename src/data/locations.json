@@ -1,6 +1,6 @@
 {
-  "version": "2.10.2",
-  "updated": "2026-12-11",
+  "version": "2.10.3",
+  "updated": "2026-12-14",
   "theme": "bright-vice",
   "disclaimer": "Marketing + parody IRL prototypes only — no game story spoilers. Matches are fan/press-reported, not Rockstar-official unless noted.",
   "locations": [
@@ -1384,6 +1384,63 @@
         }
       ],
       "addedOn": "2026-12-11"
+    },
+    {
+      "id": "caribbean-club-key-largo",
+      "name": "Caribbean Club",
+      "realName": "Caribbean Club (The Rusty Anchor bar), Key Largo",
+      "parodyOf": "Real Key Largo bar that fans link to GTA VI's Keys",
+      "category": "restaurant",
+      "lat": 25.14506,
+      "lng": -80.3969,
+      "address": "104080 Overseas Hwy (MM 104, bayside), Key Largo",
+      "whats_here": [
+        "Waterfront bar on the bayside of Overseas Highway at Mile Marker 104 in Key Largo, about 60 miles south of Miami",
+        "Aadi visited on Sat Dec 12 and found GTA VI-themed touches: coasters and menu cards printed with the VI palm logo, drinks served in cups printed with the VI logo, and a pink neon VI with palm silhouettes on an inside wall",
+        "The Rusty Anchor drink menu card lists Ring the Bell, Flower in a Hurricane, Key Lento Sunset and Leonida Man",
+        "Roadside sign reads \"Caribbean Club — where the famous movie Key Largo was filmed\", with a Rusty Anchor life-ring sign and \"Live Band\" below; inside are a waterfront pavilion facing the bay, a stage with a Rusty Anchor sunset banner, and walls of framed photos and posters",
+        "Fan photos by Aadi"
+      ],
+      "events": [],
+      "addedOn": "2026-12-14",
+      "photos": [
+        {
+          "src": "/photos/caribbean-club-key-largo-1.webp",
+          "caption": "Caribbean Club roadside sign with the Rusty Anchor life ring and \"Live Band\" sign — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/caribbean-club-key-largo-2.webp",
+          "caption": "Waterfront pavilion with the Rusty Anchor banner, looking out over the bay — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/caribbean-club-key-largo-3.webp",
+          "caption": "Pink neon VI with palm silhouettes beside the Christmas tree inside the bar — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/caribbean-club-key-largo-4.webp",
+          "caption": "Rusty Anchor drink menu card with the VI palm logo — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/caribbean-club-key-largo-5.webp",
+          "caption": "Orange drink in a VI-logo cup on a VI coaster, next to the drink menu — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        },
+        {
+          "src": "/photos/caribbean-club-key-largo-6.webp",
+          "caption": "Inside stage with the Rusty Anchor sunset banner — Aadi's photo",
+          "width": 1200,
+          "height": 1600
+        }
+      ]
     }
   ],
   "blimp_schedule": [
