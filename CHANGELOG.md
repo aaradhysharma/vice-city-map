@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.10.4 — 2026-12-14
+New pin for the fan-spotted Key Largo house that fans link to Jason's place, from Aadi's visit on Sat Dec 12. 61 → 62 stops, 44 → 45 photos, 19 → 20 photo pins; no pins or photos removed, no pins moved.
+- New pin `jason-house-key-largo` (Jason's house (fan spot), Mockingbird Road area, Sunset Point, Key Largo): light-blue stilt house with a white-railed balcony behind a white fence. Placed from the GPS on Aadi's photo, on the roadside in front of the house. Card notes that it is a private residence: view from the road only, be respectful.
+- One of Aadi's photos, cropped to the house and fence so the car interior is out of frame. Resized to 1600px WebP (quality 80) with 160px and 480px thumbnails, all metadata stripped, original not committed.
+
 ## v2.10.3 — 2026-12-14
 New pin for the Caribbean Club in Key Largo, from Aadi's visit on Sat Dec 12. 60 → 61 stops, 38 → 44 photos, 18 → 19 photo pins; no pins or photos removed, no pins moved.
 - New pin `caribbean-club-key-largo` (Caribbean Club / The Rusty Anchor bar, 104080 Overseas Hwy, MM 104 bayside, Key Largo): waterfront bar Aadi visited Dec 12, with GTA VI-themed VI palm-logo coasters and menu cards, VI-logo drink cups, and a pink neon VI with palm silhouettes inside. Placed at the venue's listed location, which matches the GPS on Aadi's photos.

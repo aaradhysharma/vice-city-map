@@ -1,6 +1,6 @@
 import raw from './locations.json'
 
-export const APP_VERSION = '2.10.3'
+export const APP_VERSION = '2.10.4'
 
 export type Category =
   | 'arena'

@@ -1,5 +1,5 @@
 {
-  "version": "2.10.3",
+  "version": "2.10.4",
   "updated": "2026-12-14",
   "theme": "bright-vice",
   "disclaimer": "Marketing + parody IRL prototypes only — no game story spoilers. Matches are fan/press-reported, not Rockstar-official unless noted.",
@@ -1439,6 +1439,33 @@
           "caption": "Inside stage with the Rusty Anchor sunset banner — Aadi's photo",
           "width": 1200,
           "height": 1600
+        }
+      ]
+    },
+    {
+      "id": "jason-house-key-largo",
+      "name": "Jason's house (fan spot)",
+      "realName": "Light-blue stilt house, Mockingbird Road area, Sunset Point, Key Largo",
+      "parodyOf": "Real Key Largo house that fans link to Jason's place from the GTA VI trailers",
+      "category": "landmark",
+      "lat": 25.050845,
+      "lng": -80.48495,
+      "address": "Mockingbird Road area, Sunset Point, Key Largo (just off Overseas Highway)",
+      "whats_here": [
+        "Fan-spotted real house that fans link to Jason's place from the GTA VI trailers: a light-blue stilt house with a white-railed balcony, raised on columns, behind a white fence",
+        "In Aadi's photo from the road, a pontoon boat sits in the yard beside the house",
+        "On Mockingbird Road in the Sunset Point area of Key Largo, about 14 km south of the Caribbean Club",
+        "Private residence: view from the road only, be respectful",
+        "Fan photos by Aadi"
+      ],
+      "events": [],
+      "addedOn": "2026-12-14",
+      "photos": [
+        {
+          "src": "/photos/jason-house-key-largo-1.webp",
+          "caption": "Light-blue stilt house with white balcony railing behind a white fence, pontoon boat in the yard — Aadi's photo",
+          "width": 1600,
+          "height": 920
         }
       ]
     }
